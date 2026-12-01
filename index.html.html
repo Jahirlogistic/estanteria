@@ -1,0 +1,3311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>Evaluación Técnica CEDI — Equipos de Almacenamiento y Estanterías</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --primary-hover: #0043ce;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Schematic engineering tokens */
+      --rack-upright: #0043ce;
+      --rack-upright-light: #a6c8ff;
+      --rack-beam: #d9531e;
+      --rack-beam-light: #ffd6c2;
+      --rack-steel: #6f6f6f;
+      --rack-steel-light: #c6c6c6;
+      --pallet-wood: #9e6b2b;
+      --pallet-wood-light: #e8cfa8;
+      --safety-amber: #f1c21b;
+      --safety-amber-dark: #8e6a00;
+      --diagram-bg: #f4f4f4;
+      --diagram-grid: #e0e0e0;
+      --diagram-white: #ffffff;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared semantic & focus tokens */
+      --positive: #198038;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --focus: #0f62fe;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+
+    /* Header block */
+    .site-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .header-title {
+      font-size: var(--display-size);
+    }
+    .header-subtitle {
+      margin: var(--space-sm) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+      align-items: end;
+    }
+
+    /* Buttons (Carbon square corners) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding-right: var(--space-xl);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: 2px solid transparent;
+    }
+    .kpi-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container-high);
+      margin-top: var(--space-xs);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: transform var(--dur-short) var(--ease-out), width var(--dur-short) var(--ease-out);
+    }
+
+    /* Category Filter Tabs */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      border-bottom: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .tab-count {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Question Matrix Navigator */
+    .nav-matrix-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .nav-matrix-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border: 1px solid var(--outline);
+    }
+    .swatch-unanswered { background-color: var(--background); }
+    .swatch-current { background-color: var(--primary); border-color: var(--primary); }
+    .swatch-correct { background-color: var(--tertiary); border-color: var(--tertiary); }
+    .swatch-wrong { background-color: var(--error); border-color: var(--error); }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: var(--space-xs);
+    }
+    .matrix-btn {
+      min-height: 36px;
+      min-width: 36px;
+      padding: 0;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .matrix-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .matrix-btn.is-correct {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .matrix-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .matrix-btn.is-current {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      font-weight: 700;
+    }
+
+    /* Main Workspace Asymmetric Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Question Panel */
+    .question-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .tag-neutral {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .question-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .question-context {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Options List */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: 0;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .option-btn.is-correct {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      box-shadow: inset 4px 0 0 var(--tertiary);
+    }
+    .option-btn.is-correct .option-key {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .option-btn.is-wrong .option-key {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .option-status {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+    .status-ok { color: var(--tertiary); font-weight: 600; }
+    .status-err { color: var(--error); font-weight: 600; }
+
+    /* Feedback Panel */
+    .feedback-panel {
+      background-color: var(--background);
+      border-top: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .feedback-banner {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-banner.banner-ok {
+      border-left-color: var(--tertiary);
+    }
+    .feedback-banner.banner-err {
+      border-left-color: var(--error);
+    }
+    .feedback-heading {
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-heading.ok { color: var(--tertiary); }
+    .feedback-heading.err { color: var(--error); }
+
+    .distractor-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .distractor-item {
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--outline);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .distractor-item strong {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      margin-right: var(--space-xs);
+    }
+
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+    }
+
+    /* Schematic Companion Panel */
+    .schematic-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .schematic-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .schematic-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .schematic-canvas {
+      background-color: var(--diagram-white);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      width: 100%;
+    }
+    .schematic-canvas svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .schematic-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .spec-cell {
+      background-color: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .spec-val {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    /* SVG Schematic Classes (All tokenized) */
+    .svg-grid-line { stroke: var(--diagram-grid); stroke-width: 1; }
+    .svg-floor { stroke: var(--on-surface); stroke-width: 2; }
+    .svg-slab { fill: var(--surface-container-high); }
+    .svg-upright { fill: var(--rack-upright); stroke: var(--on-surface); stroke-width: 0.75; }
+    .svg-upright-stroke { stroke: var(--rack-upright); fill: none; stroke-width: 4; }
+    .svg-upright-highlight { fill: var(--primary); stroke: var(--on-surface); stroke-width: 1.25; }
+    .svg-diagonal { stroke: var(--rack-steel); stroke-width: 2; fill: none; }
+    .svg-beam { fill: var(--rack-beam); stroke: var(--on-surface); stroke-width: 0.75; }
+    .svg-beam-bent { stroke: var(--error); stroke-width: 5; fill: none; }
+    .svg-pallet { fill: var(--pallet-wood); stroke: var(--on-surface); stroke-width: 0.75; }
+    .svg-load { fill: var(--primary-container); stroke: var(--rack-upright); stroke-width: 1; }
+    .svg-load-warn { fill: var(--warning-container); stroke: var(--warning); stroke-width: 1.25; }
+    .svg-load-err { fill: var(--error-container); stroke: var(--error); stroke-width: 1.25; }
+    .svg-load-ok { fill: var(--tertiary-container); stroke: var(--tertiary); stroke-width: 1.25; }
+    .svg-protector { fill: var(--safety-amber); stroke: var(--on-surface); stroke-width: 1; }
+    .svg-spacer { fill: var(--rack-steel); stroke: var(--on-surface); stroke-width: 0.75; }
+    .svg-mesh { stroke: var(--rack-steel); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+    .svg-roller { fill: var(--diagram-white); stroke: var(--on-surface); stroke-width: 1.25; }
+    .svg-arrow-blue { stroke: var(--primary); fill: none; stroke-width: 2; }
+    .svg-arrow-green { stroke: var(--tertiary); fill: none; stroke-width: 2.25; }
+    .svg-arrow-red { stroke: var(--error); fill: none; stroke-width: 2.25; }
+    .svg-arrow-head-blue { fill: var(--primary); }
+    .svg-arrow-head-green { fill: var(--tertiary); }
+    .svg-arrow-head-red { fill: var(--error); }
+    .svg-text { font-family: 'IBM Plex Mono', monospace; font-size: 10px; fill: var(--on-surface); }
+    .svg-text-muted { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; fill: var(--on-surface-variant); }
+    .svg-text-bold { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; fill: var(--on-surface); }
+    .svg-badge-bg { fill: var(--on-surface); }
+    .svg-badge-bg-blue { fill: var(--primary); }
+    .svg-badge-text { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; fill: var(--background); }
+    .svg-forklift { fill: var(--safety-amber); stroke: var(--on-surface); stroke-width: 1; }
+    .svg-fork { fill: var(--rack-steel); }
+    .svg-shuttle { fill: var(--data-2); stroke: var(--on-surface); stroke-width: 1; }
+    .svg-crane { fill: var(--data-3); stroke: var(--on-surface); stroke-width: 1; }
+    .svg-wall { fill: var(--surface-container-high); stroke: var(--rack-steel); stroke-width: 1.5; }
+    .svg-dashed { stroke: var(--outline); stroke-width: 1.25; stroke-dasharray: 4 3; fill: none; }
+
+    /* Diagnostic Summary Section */
+    .summary-section {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .summary-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .layer-card {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .bar-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+    .bar-track {
+      height: 12px;
+      background-color: var(--surface-container-high);
+      width: 100%;
+    }
+    .bar-fill {
+      height: 100%;
+      background-color: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .review-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--error);
+    }
+    .review-item-btn {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .review-item-btn:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Inline status notice */
+    .inline-notice {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      display: none;
+    }
+    .inline-notice.is-visible { display: block; }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Container & Responsive Breakpoints */
+    .schematic-wrap { container-type: inline-size; }
+    @container (max-width: 380px) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .site-header { grid-template-columns: 1fr; }
+      .header-actions { justify-content: flex-start; }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .question-panel, .schematic-panel, .layer-card { padding: var(--space-md); }
+      .option-btn {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+      .option-status { grid-column: 2; padding-top: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* Registro del aprendiz y envío a Google Sheets */
+    .student-gate{position:fixed;inset:0;z-index:9999;background:rgba(10,25,40,.78);display:flex;align-items:center;justify-content:center;padding:18px}
+    .student-card{width:min(520px,100%);background:#fff;border-radius:16px;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+    .student-card h2{margin:0 0 8px;font-size:1.45rem}.student-card p{color:#525252;margin:0 0 18px}
+    .student-form{display:grid;gap:12px}.student-form label{display:grid;gap:5px;font-size:.84rem;font-weight:650;color:#343a40}
+    .student-form input{width:100%;padding:11px 12px;border:1px solid #8d8d8d;border-radius:7px;font:inherit;background:#fff;color:#161616}
+    .student-form input:focus{outline:2px solid #0f62fe;outline-offset:1px}
+    .sheet-panel{margin:22px 0;padding:18px;border:1px solid var(--outline-variant);border-radius:10px;background:var(--surface-container-low);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .sheet-panel p{margin:4px 0 0;color:var(--on-surface-variant);font-size:.875rem}
+    .sheet-status{font-weight:650;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <section class="student-gate" id="student-gate" aria-modal="true" role="dialog" aria-labelledby="student-gate-title">
+    <div class="student-card">
+      <span class="label">FLOWLOGISTIC · REGISTRO DE EVALUACIÓN</span>
+      <h2 id="student-gate-title">Datos del aprendiz</h2>
+      <p>Completa tus datos antes de iniciar. El resultado se enviará al registro oficial de evaluaciones al responder los 30 reactivos.</p>
+      <form class="student-form" id="student-form">
+        <label>Nombres<input name="nombres" autocomplete="given-name" required maxlength="80"></label>
+        <label>Apellidos<input name="apellidos" autocomplete="family-name" required maxlength="80"></label>
+        <label>Documento de identidad<input name="documento" inputmode="numeric" required maxlength="30"></label>
+        <label>Institución / Centro de formación<input name="institucion" required maxlength="120"></label>
+        <button class="btn btn-primary" type="submit">Iniciar evaluación</button>
+      </form>
+    </div>
+  </section>
+  <div class="page-grid">
+    <!-- Header -->
+    <header class="site-header">
+      <div>
+        <span class="label">Módulo de Almacenamiento · Gestión de Abastecimiento</span>
+        <h1 class="headline header-title">Equipos de Almacenamiento <strong>CEDI</strong></h1>
+        <p class="header-subtitle">
+          Evaluación técnica ilustrada de 30 preguntas sobre anatomía de estanterías, densidad de almacenamiento, reglas de carga y sistemas automatizados.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary" onclick="exportResultsCSV()">
+          <span>Exportar resultados (CSV)</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M8 2v8M4.5 7.5 8 11l3.5-3.5M2.5 13.5h11"/>
+          </svg>
+        </button>
+        <button type="button" id="reset-btn" class="btn btn-ghost" onclick="handleResetQuiz(this)">
+          <span>Reiniciar evaluación</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.65M2.5 12V8.5H6"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="status-notice" class="inline-notice" role="status" aria-live="polite"></div>
+
+    <!-- KPI Telemetry Strip -->
+    <section class="kpi-grid" aria-label="Indicadores de desempeño">
+      <div class="kpi-tile key-tile">
+        <span class="label">Progreso global</span>
+        <div id="kpi-progress" class="kpi-value">0 / 30</div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="kpi-progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Puntuación</span>
+        <div id="kpi-score" class="kpi-value">0%</div>
+        <span id="kpi-score-sub" class="kpi-sub">0 aciertos de 0 respondidas</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Racha técnica</span>
+        <div id="kpi-streak" class="kpi-value">0</div>
+        <span id="kpi-streak-sub" class="kpi-sub">Mejor racha: 0</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="label">Categoría activa</span>
+        <div id="kpi-category" class="kpi-value" style="font-size: 1.15rem; padding-top: 0.25rem;">Todas</div>
+        <span id="kpi-category-sub" class="kpi-sub">30 reactivos en filtro</span>
+      </div>
+    </section>
+
+    <!-- Category Filters -->
+    <nav class="toolbar-row" aria-label="Filtrar por categoría">
+      <div class="tab-list" role="tablist">
+        <button type="button" class="tab-btn is-active" data-cat="all" onclick="setCategoryFilter('all')">
+          Todas <span class="tab-count">(30)</span>
+        </button>
+        <button type="button" class="tab-btn" data-cat="estructuras" onclick="setCategoryFilter('estructuras')">
+          Estructuras y Protección <span class="tab-count">(8)</span>
+        </button>
+        <button type="button" class="tab-btn" data-cat="sistemas" onclick="setCategoryFilter('sistemas')">
+          Sistemas de Almacenamiento <span class="tab-count">(10)</span>
+        </button>
+        <button type="button" class="tab-btn" data-cat="reglas" onclick="setCategoryFilter('reglas')">
+          Reglas Operativas <span class="tab-count">(7)</span>
+        </button>
+        <button type="button" class="tab-btn" data-cat="automatizacion" onclick="setCategoryFilter('automatizacion')">
+          Automatización <span class="tab-count">(5)</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Question Map Navigator -->
+    <section class="nav-matrix-panel" aria-label="Navegador de preguntas">
+      <div class="nav-matrix-header">
+        <span class="label">Mapa de preguntas — clic para ir directamente</span>
+        <div class="legend-inline">
+          <span class="legend-item"><span class="legend-swatch swatch-current"></span> Actual</span>
+          <span class="legend-item"><span class="legend-swatch swatch-correct"></span> Correcta</span>
+          <span class="legend-item"><span class="legend-swatch swatch-wrong"></span> Incorrecta</span>
+          <span class="legend-item"><span class="legend-swatch swatch-unanswered"></span> Pendiente</span>
+        </div>
+      </div>
+      <div id="matrix-grid" class="matrix-grid"></div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="workspace-grid">
+      <!-- Left: Question & Options & Feedback -->
+      <section class="question-panel" aria-label="Pregunta activa">
+        <div class="question-meta">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span id="q-index-label" class="label" style="color: var(--on-surface); font-weight: 600;">PREGUNTA 01 / 30</span>
+            <span id="q-cat-tag" class="tag">Estructuras y Protección</span>
+          </div>
+          <span id="q-topic-tag" class="tag tag-neutral">Anatomía</span>
+        </div>
+
+        <h2 id="q-title" class="question-title">Cargando pregunta…</h2>
+        <p id="q-context" class="question-context"></p>
+
+        <div id="options-list" class="options-list" role="group" aria-label="Opciones de respuesta"></div>
+
+        <div id="feedback-panel" class="feedback-panel" hidden>
+          <div id="feedback-banner" class="feedback-banner">
+            <div id="feedback-heading" class="feedback-heading"></div>
+            <p id="feedback-correct-why" style="margin: 0;"></p>
+          </div>
+          <div>
+            <span class="label" style="margin-bottom: var(--space-sm);">Análisis de distractores — por qué fallan las demás opciones</span>
+            <ul id="distractor-list" class="distractor-list"></ul>
+          </div>
+        </div>
+
+        <div class="question-footer">
+          <button type="button" id="btn-prev" class="btn btn-ghost" onclick="stepQuestion(-1)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M10 3.5 5.5 8l4.5 4.5"/>
+            </svg>
+            <span>Anterior</span>
+          </button>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" id="btn-next-unanswered" class="btn btn-secondary" onclick="jumpNextUnanswered()">
+              <span>Siguiente pendiente</span>
+            </button>
+            <button type="button" id="btn-next" class="btn btn-primary" onclick="stepQuestion(1)">
+              <span>Siguiente</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M6 3.5 10.5 8 6 12.5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Detailed Schematic Diagram & Context Specs -->
+      <aside class="schematic-panel schematic-wrap" aria-label="Esquema técnico ilustrativo">
+        <div class="schematic-header">
+          <h3 id="schematic-title" class="schematic-title">Diagrama técnico</h3>
+          <span id="schematic-code" class="label">ESQ-01</span>
+        </div>
+        <div id="schematic-canvas" class="schematic-canvas"></div>
+        <p id="schematic-caption" class="schematic-caption"></p>
+        <div id="spec-grid" class="spec-grid"></div>
+      </aside>
+    </main>
+
+    <!-- Diagnostic Summary -->
+    <section class="summary-section" aria-label="Diagnóstico por dominio">
+      <div class="summary-head">
+        <div>
+          <span class="label">Diagnóstico técnico acumulado</span>
+          <h2 class="headline" style="font-size: var(--headline-size);">Rendimiento por <strong>categoría</strong> y revisión de errores</h2>
+        </div>
+        <span id="summary-completion" class="label">0 de 30 evaluadas</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="layer-card">
+          <span class="label">Precisión por dominio logístico</span>
+          <div id="category-bars" style="display: grid; gap: var(--space-md);"></div>
+        </div>
+
+        <div class="layer-card">
+          <span class="label">Reactivos con respuesta incorrecta</span>
+          <div id="missed-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet-panel" id="sheet-submit-panel" aria-live="polite">
+      <div><strong>Registro de resultados</strong><p>El envío se habilita únicamente cuando estén respondidas las 30 preguntas.</p></div>
+      <span class="sheet-status" id="sheet-submit-status">Pendiente de completar</span>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span>Fuente de contenido: Clase «Equipos de almacenamiento CEDI» — Módulo de Almacenamiento, Gestión de Abastecimiento (José Manuel Montoya Misas).</span>
+      <span>Simulador de evaluación técnica CEDI · 30 reactivos ilustrados.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================= FLOWLOGISTIC -> GOOGLE SHEETS =================
+       Mantiene la conexión existente. Pega aquí la URL /exec del despliegue
+       ya configurado para la pestaña REGISTRO_EVALUACIONES.
+       Transporte compatible con GitHub Pages: POST + no-cors + text/plain.
+    */
+    const FLOWLOGISTIC_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyhieLlGHOS8mgRjsuACwqPV4_3ZgFz0fj2kv-co9dRaXVqwmAg_UP3zOkznt2Xslyc/exec';
+    const FLOWLOGISTIC_EVALUACION = 'Evaluación técnica CEDI - Equipos de almacenamiento';
+    let studentData = null;
+    let sheetSent = false;
+    let hiddenSince = null;
+    let exitDurations = [];
+
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) hiddenSince = Date.now();
+      else if (hiddenSince !== null) {
+        exitDurations.push(Math.max(0, Math.round((Date.now()-hiddenSince)/1000)));
+        hiddenSince = null;
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function(){
+      const form = document.getElementById('student-form');
+      if (form) form.addEventListener('submit', function(ev){
+        ev.preventDefault();
+        const fd = new FormData(form);
+        studentData = {
+          nombres: String(fd.get('nombres') || '').trim(),
+          apellidos: String(fd.get('apellidos') || '').trim(),
+          documento: String(fd.get('documento') || '').trim(),
+          institucion: String(fd.get('institucion') || '').trim()
+        };
+        if (Object.values(studentData).some(v => !v)) return;
+        document.getElementById('student-gate').style.display = 'none';
+        const key = 'flowlogistic_cedi_attempt_' + studentData.documento;
+        const attempt = Number(localStorage.getItem(key) || 0) + 1;
+        localStorage.setItem(key, String(attempt));
+        window.flowlogisticAttempt = attempt;
+      });
+    });
+
+    function updateSheetStatus(message){
+      const el = document.getElementById('sheet-submit-status');
+      if (el) el.textContent = message;
+    }
+
+    async function sendCompletedEvaluation(){
+      if (sheetSent || !studentData) return;
+      const stats = computeStats();
+      if (stats.totalAnswered !== QUESTIONS.length) {
+        updateSheetStatus('Pendiente: responde las ' + QUESTIONS.length + ' preguntas.');
+        return;
+      }
+      if (!FLOWLOGISTIC_SHEETS_URL || FLOWLOGISTIC_SHEETS_URL.indexOf('PEGAR_URL_') === 0) {
+        updateSheetStatus('Evaluación completa. Falta configurar la URL /exec existente.');
+        return;
+      }
+      const grade = Math.round((stats.totalCorrect / QUESTIONS.length) * 50) / 10;
+      const payload = {
+        ...studentData,
+        evaluacion: FLOWLOGISTIC_EVALUACION,
+        intentos: window.flowlogisticAttempt || 1,
+        notaOriginal: grade,
+        numeroPreguntas: QUESTIONS.length,
+        salidasSegundos: exitDurations.slice(),
+        observacionAdicional: stats.totalCorrect + ' respuestas correctas de ' + QUESTIONS.length + '; porcentaje: ' + Math.round(stats.accuracy) + '%.'
+      };
+      try {
+        await fetch(FLOWLOGISTIC_SHEETS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {'Content-Type':'text/plain;charset=utf-8'},
+          body: JSON.stringify(payload)
+        });
+        sheetSent = true;
+        updateSheetStatus('Solicitud enviada al endpoint. Confirma el registro en REGISTRO_EVALUACIONES.');
+      } catch (err) {
+        updateSheetStatus('No fue posible enviar. Revisa la conexión y vuelve a intentar.');
+      }
+    }
+
+    const CATEGORY_META = {
+      all: { label: `Todas`, count: 30 },
+      estructuras: { label: `Estructuras y Protección`, count: 8 },
+      sistemas: { label: `Sistemas de Almacenamiento`, count: 10 },
+      reglas: { label: `Reglas Operativas`, count: 7 },
+      automatizacion: { label: `Automatización`, count: 5 }
+    };
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        cat: `estructuras`,
+        topic: `Densidad de almacenamiento`,
+        schematic: `densityFloorVsRack`,
+        schematicCode: `ESQ-01`,
+        schematicTitle: `Comparativa: piso vs. estantería`,
+        schematicCaption: `Sin estantería, el apilamiento en piso queda limitado a 1–3 estibas según la resistencia del cartón corrugado.`,
+        specs: [
+          { k: `Apilamiento piso`, v: `Máx. 1–3 estibas` },
+          { k: `Métrica clave`, v: `Palets / m²` }
+        ],
+        title: `Un CEDI busca elevar su densidad de almacenamiento sin ampliar el área construida. ¿Qué define exactamente la densidad de almacenamiento y cómo la habilita la estantería metálica?`,
+        context: `En un piso sin infraestructura metálica, el apilamiento directo depende exclusivamente de la resistencia del cartón corrugado de las cajas.`,
+        options: [
+          `Es la cantidad máxima de mercancía que puede almacenarse en los mismos metros cuadrados, superando el límite de 1 a 3 palets apilables en piso al transferir la carga vertical a una estructura metálica.`,
+          `Es la velocidad de rotación de inventarios (picking por hora) que se logra al dividir la bodega por pasillos alfabéticos y familias de producto.`,
+          `Es el peso bruto total soportado por la losa de concreto en toneladas por metro lineal, independientemente de la altura aprovechable del mástil.`,
+          `Es el porcentaje de referencias tipo C respecto al inventario total de seguridad cuando se apilan hasta cuatro niveles sobre estibas de madera sin vigas.`
+        ],
+        correct: 0,
+        correctWhy: `La densidad de almacenamiento mide cuánta mercancía se puede guardar en los mismos metros cuadrados (por ejemplo, pasar de 50 a 200 o 1.500 palets en 1.000 m²). Sin estanterías, en piso solo caben 1 o 2 palets (máximo 3 si el corrugado es muy resistente); la estantería traslada el peso a puntales y vigas para aprovechar la altura.`,
+        distractors: [
+          ``,
+          `Confunde densidad de almacenamiento (espacial: palets por m²) con organización por pasillos y velocidad operativa de alistamiento.`,
+          `Confunde densidad de almacenamiento con capacidad portante de la losa civil; el indicador evalúa volumen/palets por superficie ocupada.`,
+          `Mezcla clasificación ABC de inventarios con apilamiento en bloque; en piso sin estantería el límite práctico con buen corrugado es máximo 3 palets, no 4, y no define densidad.`
+        ]
+      },
+      {
+        id: 2,
+        cat: `estructuras`,
+        topic: `Anatomía del rack`,
+        schematic: `rackAnatomyNumbered`,
+        schematicCode: `ESQ-02`,
+        schematicTitle: `Componentes numerados (1 al 7)`,
+        schematicCaption: `Observe los elementos azules (1), varillas grises (2), conjuntos laterales (3) y vigas naranjas (4) en el módulo posterior.`,
+        specs: [
+          { k: `Bastidores visibles`, v: `4 unidades` },
+          { k: `Función #4`, v: `Soporte directo de carga` }
+        ],
+        title: `En una estantería selectiva conformada por 4 bastidores en línea, ¿cuántos puntales componen la estructura y qué elemento sostiene directamente el peso de los palets?`,
+        context: `Consulte el esquema ESQ-02: los elementos verticales (1) se unen mediante varillas (2) para conformar conjuntos laterales (3), unidos longitudinalmente por perfiles horizontales (4).`,
+        options: [
+          `La componen 8 puntales unidos por diagonales para formar los 4 bastidores, y la mercancía descansa sobre los largueros o vigas.`,
+          `La componen 4 puntales y 8 bastidores diagonales, y la mercancía descansa directamente sobre los separadores de marco.`,
+          `La componen 8 bastidores independientes, y la carga vertical de los palets se apoya sobre las diagonales grises para evitar pandeo.`,
+          `La componen 4 puntales principales en las esquinas y 4 largueros verticales, apoyando las estibas sobre los protectores de bastidor.`
+        ],
+        correct: 0,
+        correctWhy: `Cada bastidor está integrado por 2 puntales (perfiles verticales azules) unidos entre sí por varillas grises llamadas diagonales. Por tanto, 4 bastidores equivalen exactamente a 8 puntales. Las estibas siempre se apoyan sobre los largueros o vigas (naranjas).`,
+        distractors: [
+          ``,
+          `Invierte la relación aritmética (un bastidor requiere dos puntales, no al revés) y atribuye soporte de carga al separador de marcos.`,
+          `Confunde bastidores con puntales y asigna soporte directo del palet a las diagonales, que en realidad solo arriostran los dos puntales del bastidor.`,
+          `Llama «largueros verticales» a los elementos portantes (los largueros son horizontales) y confunde un protector de piso con un plano de carga.`
+        ]
+      },
+      {
+        id: 3,
+        cat: `estructuras`,
+        topic: `Separador de marcos`,
+        schematic: `frameSpacer20cm`,
+        schematicCode: `ESQ-03`,
+        schematicTitle: `Bloques espalda con espalda`,
+        schematicCaption: `Placa metálica (#5) instalada entre dos hileras posteriores de estantería selectiva para operación con montacargas.`,
+        specs: [
+          { k: `Holgura nominal`, v: `~20 cm` },
+          { k: `Ubicación`, v: `Entre bastidores traseros` }
+        ],
+        title: `¿Cuál es la función crítica de la placa metálica de unos 20 cm señalada como elemento #5 entre dos bloques de estantería dispuestos espalda con espalda?`,
+        context: `Sin este componente (#5), los bastidores posteriores quedarían prácticamente pegados uno contra otro.`,
+        options: [
+          `Mantener una separación de ~20 cm entre bloques traseros para que, al insertar un palet, el montacargas no empuje ni tumbe el palet de la estantería opuesta.`,
+          `Blindar la base inferior del puntal frente a golpes frontales y laterales del montacargas en los cruces de pasillo.`,
+          `Sustituir la malla anticaídas trasera evitando que cajas sueltas caigan hacia el pasillo adyacente.`,
+          `Anclar el pie de puntal a la losa de concreto mediante pernos expansivos para resistir fuerzas sísmicas horizontales.`
+        ],
+        correct: 0,
+        correctWhy: `El separador de marcos es una placa metálica de aproximadamente 20 cm que une y distancia dos bloques espalda con espalda. Su propósito operativo es dejar holgura suficiente para que, al posicionar un palet, el montacargas no empuje ni derribe el palet almacenado en la cara opuesta.`,
+        distractors: [
+          ``,
+          `Describe el protector de puntal o protector de bastidor (#6), cuya ubicación es a nivel de piso frente al pasillo, no entre marcos traseros.`,
+          `Describe la malla anticaídas (#7), que retiene caída de unidades/cajas en finales de bodega o zonas de tránsito, mientras el separador solo da 20 cm de luz.`,
+          `Describe el pie de puntal y sus pernos de anclaje al piso, no el separador de marcos.`
+        ]
+      },
+      {
+        id: 4,
+        cat: `estructuras`,
+        topic: `Resistencia de puntales`,
+        schematic: `uprightForcesImpact`,
+        schematicCode: `ESQ-04`,
+        schematicTitle: `Solicitación vertical vs. impacto horizontal`,
+        schematicCaption: `Comparativa de comportamiento estructural del puntal ante carga estática vertical frente a colisión de montacargas.`,
+        specs: [
+          { k: `Vida útil con protector`, v: `15–20 años` },
+          { k: `Sin protector`, v: `Cambio cada 3–5 años` }
+        ],
+        title: `Desde el punto de vista mecánico, ¿por qué un golpe leve de montacargas en la base de un puntal representa un riesgo estructural severo?`,
+        context: `Un operario de bodega argumenta que, si la estantería resiste decenas de toneladas encima, un roce lateral de montacargas no compromete su estabilidad.`,
+        options: [
+          `Porque los puntales poseen altísima resistencia vertical a compresión, pero son sumamente delicados ante impactos horizontales, reduciendo su vida útil de 15–20 años a apenas 3–5 años si carecen de protectores.`,
+          `Porque los puntales están diseñados para resistir fuerzas horizontales de montacargas, pero fallan por compresión vertical cuando superan tres niveles de altura.`,
+          `Porque el impacto horizontal rompe primero las diagonales superiores del quinto nivel antes de deformar el acero del puntal inferior.`,
+          `Porque los largueros transfieren el golpe directamente hacia el separador de marcos, desactivando el bloqueo de las gotas.`
+        ],
+        correct: 0,
+        correctWhy: `Los puntales de chapa plegada tienen una altísima capacidad de carga vertical (compresión), pero son extremadamente vulnerables a impactos horizontales (cizalladura/abolladura local que induce pandeo). Sin protectores de puntal o bastidor, los golpes obligan a reemplazar puntales cada 3 a 5 años frente a los 15 a 20 años de vida útil esperada.`,
+        distractors: [
+          ``,
+          `Invierte exactamente el comportamiento físico: la alta resistencia es vertical y la fragilidad crítica es ante golpes horizontales.`,
+          `Un impacto de montacargas deforma localmente la zona baja del puntal donde ocurre la colisión, precipitando el colapso bajo carga vertical.`,
+          `Los largueros están en altura y el separador de marcos distancia bloques traseros; el daño crítico ocurre directamente en la sección del puntal golpeado.`
+        ]
+      },
+      {
+        id: 5,
+        cat: `estructuras`,
+        topic: `Pie de puntal y dobleces`,
+        schematic: `basePlateFolds`,
+        schematicCode: `ESQ-05`,
+        schematicTitle: `Detalle de anclaje y perfil plegado`,
+        schematicCaption: `Vista en planta del perfil de puntal (dobleces) y alzado de fijación mediante pie de puntal y pernos a la losa.`,
+        specs: [
+          { k: `Dobleces típicos`, v: `9, 12, 13 o 14` },
+          { k: `Fijación`, v: `Pernos a losa` }
+        ],
+        title: `¿Cómo se fija una estantería al piso del CEDI y qué característica geométrica determina directamente la mayor resistencia estructural del puntal?`,
+        context: `Al especificar perfiles metálicos para racks pesados, los fabricantes ofertan puntales con distinta cantidad de pliegues en su sección transversal.`,
+        options: [
+          `Se fija mediante pernos que aseguran el pie de puntal a la losa (y el puntal al pie); a mayor número de dobleces del perfil (9, 12, 13 o 14), mayor es su resistencia.`,
+          `Se deja apoyada libremente sobre placas de neopreno sin pernos para disipar sismos; a menor número de dobleces (4 a 6), mayor es su resistencia por menor fatiga.`,
+          `Se suelda directamente a vigas metálicas enterradas en el piso; la resistencia depende exclusivamente del color de pintura epóxica aplicada.`,
+          `Se amarra por medio de uñas encajadas en las gotas de la losa; la resistencia crece cuando el perfil del puntal es completamente plano sin dobleces.`
+        ],
+        correct: 0,
+        correctWhy: `El puntal se amarra al pie de puntal, el cual queda firmemente fijado a la losa de concreto mediante pernos. Además, cuanto mayor sea la cantidad de dobleces (pliegues) del perfil metálico —por ejemplo 9, 12, 13 o 14 dobleces—, mayor es la rigidez y capacidad resistente del puntal.`,
+        distractors: [
+          ``,
+          `Las estanterías deben ir apernadas a la losa mediante el pie de puntal, y reducir los dobleces disminuye drásticamente el momento de inercia y la resistencia.`,
+          `No se sueldan a vigas enterradas ni la pintura aporta resistencia mecánica; la fijación estándar es con pernos y pie de puntal.`,
+          `Las uñas y gotas son el sistema de acople entre larguero y puntal en altura, no el anclaje al piso; un perfil plano pandearía fácilmente.`
+        ]
+      },
+      {
+        id: 6,
+        cat: `estructuras`,
+        topic: `Protectores vs. malla anticaídas`,
+        schematic: `safetyZonesRack`,
+        schematicCode: `ESQ-06`,
+        schematicTitle: `Zonas de protección del bastidor`,
+        schematicCaption: `Ubicación diferenciada de protector de puntal, protector de bastidor lateral y malla anticaídas de cierre.`,
+        specs: [
+          { k: `Protectores piso`, v: `Absorben golpes` },
+          { k: `Malla anticaídas`, v: `Cierre de bodega/área` }
+        ],
+        title: `En un pasillo con alto tráfico de montacargas que colinda con una zona peatonal o fin de bodega, ¿cómo deben combinarse los dispositivos de seguridad?`,
+        context: `Se requiere proteger tanto la integridad estructural de la estantería a nivel de piso como evitar la caída de cajas hacia el área adyacente.`,
+        options: [
+          `Instalar protectores de puntal o de bastidor en la base para recibir impactos de montacargas sin debilitar la estructura, y malla anticaídas en la cara posterior o final de bodega para retener cajas o materiales.`,
+          `Instalar malla anticaídas en la base de los puntales para amortiguar golpes de horquilla, y separadores de marcos de 20 cm en la parte superior del último nivel.`,
+          `Colocar protectores laterales únicamente en los largueros del tercer nivel y prescindir de protectores de puntal si el pasillo supera los 2,4 metros.`,
+          `Utilizar protectores de bastidor como topes para detener estibas completas en movimiento dentro de una estantería dinámica.`
+        ],
+        correct: 0,
+        correctWhy: `Todas las estanterías deben contar con protectores (de puntal, de bastidor o laterales) en la base para que el montacargas golpee el protector y no el puntal. Por su parte, la malla anticaídas se instala en caras posteriores o finales de bodega para impedir que cualquier caja o material caiga al área contigua.`,
+        distractors: [
+          ``,
+          `La malla anticaídas retiene objetos en altura/espalda, jamás resiste colisiones de montacargas en la base; los separadores van entre bloques espalda con espalda.`,
+          `Ninguna anchura de pasillo exime de proteger los puntales en piso, y los protectores no van montados en largueros altos.`,
+          `Para frenar estibas al final de una estantería dinámica se usa un asegurador mecánico específico, no un protector de bastidor de piso.`
+        ]
+      },
+      {
+        id: 7,
+        cat: `estructuras`,
+        topic: `Código cromático y sismorresistencia`,
+        schematic: `rackAnatomyNumbered`,
+        schematicCode: `ESQ-07`,
+        schematicTitle: `Bloques amarrados y código cromático`,
+        schematicCaption: `Estantería con puntales azules y largueros naranjas operando como bloque autoportante amarrado entre hileras.`,
+        specs: [
+          { k: `Resistencia sísmica`, v: `Bloques amarrados` },
+          { k: `Origen cromático`, v: `Estándar Mecalux` }
+        ],
+        title: `¿Qué explica técnicamente el diseño sísmico de las estanterías convencionales y por qué suelen fabricarse con puntales azules y largueros naranjas?`,
+        context: `Un aprendiz supone que el color azul/naranja responde a un código internacional obligatorio de capacidad de carga por tonelaje.`,
+        options: [
+          `Son estructuras autoportantes diseñadas para resistir sismos mediante el amarre entre bloques de estanterías; los colores azul y naranja provienen de la imitación histórica al mayor fabricante mundial (Mecalux).`,
+          `El azul indica puntales exclusivos para cargas ligeras (< 500 kg) y el naranja indica vigas de alto tonelaje (> 5 t), exigido por norma para evitar sismos.`,
+          `Carecen de resistencia sísmica propia y dependen de amarrarse a las columnas de concreto del techo, usando azul y naranja como señalización de evacuación.`,
+          `El color naranja identifica estanterías dinámicas con rodillos y el azul estanterías Cantilever, por convención de seguridad vial industrial.`
+        ],
+        correct: 0,
+        correctWhy: `Las estanterías convencionales se diseñan como estructuras autoportantes con resistencia sísmica, amarrando un bloque de estanterías con otro en su parte posterior. La combinación azul/naranja no es una norma de tonelaje: proviene de que Mecalux (el mayor fabricante mundial) las pintó así y sus competidores replicaron esa identidad visual.`,
+        distractors: [
+          ``,
+          `Es falso que el color indique rangos de 500 kg o 5 toneladas; la capacidad depende de calibre, dobleces del puntal y sección del larguero.`,
+          `Las estanterías son autoportantes y se amarran entre bloques y a la losa, no dependen de las columnas o cerchas del techo de la nave.`,
+          `El código azul/naranja es común en estanterías selectivas convencionales y no distingue entre dinámicas y Cantilever.`
+        ]
+      },
+      {
+        id: 8,
+        cat: `estructuras`,
+        topic: `Acople uña-gota`,
+        schematic: `beamConnectorDetail`,
+        schematicCode: `ESQ-08`,
+        schematicTitle: `Acople entre larguero y puntal`,
+        schematicCaption: `Zoom técnico sobre el extremo del larguero que encaja en las perforaciones del perfil vertical azul.`,
+        specs: [
+          { k: `Pieza del larguero`, v: `Uña de encastre` },
+          { k: `Alojamiento puntal`, v: `Gotas perforadas` }
+        ],
+        title: `¿Cómo se denomina el mecanismo de unión que permite ensamblar y regular en altura los largueros sobre los puntales sin soldadura permanente?`,
+        context: `Cuando una viga se sobrecarga o curva en el centro, este punto de unión sufre deformación progresiva y riesgo de desenganche.`,
+        options: [
+          `La uña del extremo del larguero encaja dentro de las perforaciones en forma de gotas del puntal.`,
+          `El pie de puntal se atornilla mediante pernos expansivos directamente dentro del canal del larguero.`,
+          `La diagonal gris atraviesa el centro de la viga y se fija con un separador de marcos de 20 cm.`,
+          `Un rodillo metálico inclinado actúa como pasador entre la malla anticaídas y el protector de bastidor.`
+        ],
+        correct: 0,
+        correctWhy: `El extremo del larguero cuenta con una pieza dentada llamada uña que encaja mecánicamente en las perforaciones denominadas gotas a lo largo del puntal. Si el larguero se curva por mala distribución de peso, la uña fuerza y daña el amarre en la gota.`,
+        distractors: [
+          ``,
+          `El pie de puntal y los pernos corresponden al anclaje del puntal al piso (losa), no al acople regulable del larguero.`,
+          `Las diagonales arriostran los bastidores y el separador une marcos espalda con espalda; ninguno acopla el larguero al puntal.`,
+          `Confunde rodillos de estantería dinámica, malla anticaídas y protectores de piso con el sistema de acople estructural uña-gota.`
+        ]
+      },
+      {
+        id: 9,
+        cat: `sistemas`,
+        topic: `Selectiva simple vs. doble`,
+        schematic: `selectiveSingleVsDouble`,
+        schematicCode: `ESQ-09`,
+        schematicTitle: `Selectiva simple vs. doble profundidad`,
+        schematicCaption: `Comparación en planta de acceso unitario directo (1 palet) frente a almacenamiento en doble fondo (2 palets) con horquilla extensible.`,
+        specs: [
+          { k: `Acceso simple`, v: `100% selectividad` },
+          { k: `Doble profundidad`, v: `Misma referencia x2` }
+        ],
+        title: `Al migrar de estantería selectiva simple a selectiva de doble profundidad, ¿qué ganancia se obtiene y qué restricción operativa se asume?`,
+        context: `Un almacén con cientos de referencias distintas evalúa implementar doble profundidad en todos sus pasillos.`,
+        options: [
+          `Se gana mayor densidad de almacenamiento al alojar 2 palets en profundidad por columna, pero se pierde flexibilidad porque ambas ubicaciones profundas deben contener la misma referencia (SKU) y requieren horquilla extensible.`,
+          `Se logra acceso directo e independiente a cualquier SKU en ambas posiciones profundas, manteniendo la versatilidad de mezclar referencias distintas en la misma calle.`,
+          `Se eliminan por completo todos los pasillos entre estanterías como en un sistema Drive-in, sacrificando un nivel superior por pendiente.`,
+          `Se garantiza un flujo FIFO estricto mediante rodillos por gravedad, aunque solo se puede operar con productos extradimensionados como tuberías.`
+        ],
+        correct: 0,
+        correctWhy: `La selectiva simple es la más versátil porque ofrece acceso directo a cada palet (ideal para gran variedad de SKUs). La doble profundidad coloca 2 palets a lo profundo, elevando la densidad de almacenamiento en los mismos m², pero vuelve más rígida la operación porque las dos posiciones de fondo deben ser de la misma referencia y exigen montacargas con horquilla extensible.`,
+        distractors: [
+          ``,
+          `Falso: si se colocan dos referencias distintas en doble profundidad, habría que retirar el palet frontal para acceder al posterior; exige misma referencia.`,
+          `Falso: la doble profundidad sigue requiriendo pasillos de maniobra para el montacargas (no elimina pasillos como Drive-in) y sus vigas son horizontales, sin pendiente.`,
+          `Mezcla características de estantería dinámica (rodillos FIFO) y Cantilever (productos extradimensionados).`
+        ]
+      },
+      {
+        id: 10,
+        cat: `sistemas`,
+        topic: `Drive-in vs. Drive-through`,
+        schematic: `driveInVsThrough`,
+        schematicCode: `ESQ-10`,
+        schematicTitle: `Flujo en túnel: Drive-in vs. Drive-through`,
+        schematicCaption: `Eliminación de pasillos intermedios mediante carriles profundos para lotes homogéneos con operación frontal del montacargas.`,
+        specs: [
+          { k: `Drive-in`, v: `1 acceso (LIFO)` },
+          { k: `Drive-through`, v: `2 accesos (FIFO)` }
+        ],
+        title: `¿Cuál es la diferencia operativa fundamental entre una estantería Drive-in y una Drive-through, y qué sacrificio comparten ambas?`,
+        context: `Ambas soluciones se eligen para grandes lotes de productos homogéneos eliminando pasillos intermedios.`,
+        options: [
+          `En Drive-in hay un solo lado para entrar y salir (flujo LIFO), mientras que en Drive-through se entra por un lado y se despacha por el opuesto (FIFO); ambas sacrifican velocidad de operación por maniobras lentas y estrechas.`,
+          `En Drive-in se cumple FIFO mediante rodillos inclinados, mientras que en Drive-through el montacargas solo ingresa por un extremo en flujo LIFO; ambas sacrifican densidad.`,
+          `Drive-in admite gran variedad de SKUs distintos por túnel y Drive-through solo admite mercancía extradimensionada; ambas ofrecen máxima velocidad de despacho.`,
+          `En Drive-through el palet delantero bloquea siempre al trasero en un túnel cerrado, mientras que Drive-in permite acceso lateral desde pasillos de 1,4 metros.`
+        ],
+        correct: 0,
+        correctWhy: `Tanto Drive-in como Drive-through eliminan pasillos intermedios para ganar alta densidad de almacenamiento con lotes homogéneos, pero la maniobra del montacargas dentro del túnel es sumamente lenta y apretada (se pierde velocidad operativa). La diferencia clave es que Drive-in tiene un único lado de entrada/salida (LIFO), mientras Drive-through permite ingresar por un lado y retirar por el otro (FIFO).`,
+        distractors: [
+          ``,
+          `Invierte el sentido de entrada/salida (LIFO vs. FIFO) y afirma erróneamente que el sistema usa rodillos inclinados o que sacrifica densidad (en realidad la maximiza).`,
+          `Ambas exigen producto homogéneo (misma referencia por carril) y su maniobra es muy lenta, nunca de máxima velocidad.`,
+          `Invierte la definición de túnel cerrado (ese es Drive-in) y confunde el ancho de pasillo de transelevadores (1,4 m) con acceso lateral inexistente.`
+        ]
+      },
+      {
+        id: 11,
+        cat: `sistemas`,
+        topic: `Homogeneidad en Drive-in`,
+        schematic: `driveInMixedSkuTrap`,
+        schematicCode: `ESQ-11`,
+        schematicTitle: `Bloqueo de SKU en carril Drive-in`,
+        schematicCaption: `Efecto de almacenar una referencia de alta rotación (Ducales) detrás de una de baja rotación (Festival de limón) en el mismo túnel.`,
+        specs: [
+          { k: `Regla de carril`, v: `1 SKU por túnel` },
+          { k: `Riesgo`, v: `Reacomodo improductivo` }
+        ],
+        title: `En un túnel Drive-in, ¿qué problema operativo crítico ocurre si se almacenan galletas Ducales al fondo y galletas Festival de limón en el frente del mismo carril?`,
+        context: `Las Ducales tienen altísima demanda diaria mientras que las Festival de limón rotan muy poco.`,
+        options: [
+          `Cuando se requiera despachar Ducales, el operario deberá sacar y reubicar primero todos los palets frontales de Festival de limón para poder alcanzar el fondo del túnel.`,
+          `Los palets de Festival de limón caerán por los rodillos de gravedad y golpearán a los de Ducales al llegar al asegurador frontal.`,
+          `El carro satélite se bloqueará porque las cajas de distintos sabores cambian el contacto eléctrico de los rieles.`,
+          `No ocurre ningún problema porque la estantería Drive-in permite extraer el palet del fondo desde el pasillo lateral sin mover los del frente.`
+        ],
+        correct: 0,
+        correctWhy: `Al tener un solo frente de acceso en Drive-in, cualquier palet colocado adelante bloquea físicamente a los del fondo. Si un producto de lenta salida (Festival de limón) queda al frente, cada pedido de Ducales obligará a extraer y reubicar los palets bloqueadores, colapsando la productividad. Por ello cada túnel debe alojar exactamente la misma referencia.`,
+        distractors: [
+          ``,
+          `Drive-in no tiene rodillos ni asegurador por gravedad; ese mecanismo pertenece a la estantería dinámica.`,
+          `El problema es de bloqueo físico LIFO en Drive-in, no de contacto eléctrico de carro satélite.`,
+          `En Drive-in no existen pasillos laterales entre túneles para extracción selectiva; precisamente se eliminaron para ganar densidad.`
+        ]
+      },
+      {
+        id: 12,
+        cat: `sistemas`,
+        topic: `Estantería dinámica`,
+        schematic: `gravityFlowRack`,
+        schematicCode: `ESQ-12`,
+        schematicTitle: `Canal de estantería dinámica por gravedad`,
+        schematicCaption: `Ingreso por pasillo de carga, desplazamiento sobre rodillos metálicos inclinados y retención en extremo de descarga.`,
+        specs: [
+          { k: `Flujo garantizado`, v: `FIFO estricto` },
+          { k: `Público objetivo`, v: `Referencias Tipo A` }
+        ],
+        title: `¿Por qué la estantería dinámica por gravedad alcanza mayor densidad horizontal que una Drive-in y para qué tipo de referencias se justifica su alto costo?`,
+        context: `Un canal dinámico típico aloja alrededor de 10 palets en profundidad deslizándose sobre rodillos metálicos.`,
+        options: [
+          `Porque por gravedad cada palet queda acuñado junto al siguiente sin perder holguras intermedias de maniobra; conserva flujo FIFO y se destina a referencias Tipo A de altísima rotación.`,
+          `Porque permite almacenar 10 referencias distintas en el mismo canal de 10 palets; conserva flujo LIFO y se destina a referencias Tipo C de baja rotación.`,
+          `Porque los rodillos motorizados elevan los palets verticalmente eliminando el último nivel de techo; se destina exclusivamente a tuberías largas.`,
+          `Porque no requiere mantenimiento en los rodillos y resulta más económica que la estantería selectiva simple.`
+        ],
+        correct: 0,
+        correctWhy: `En la estantería dinámica, los palets ingresan por un extremo y ruedan por gravedad sobre rodillos hasta quedar acuñados unos contra otros en el extremo opuesto (sin perder espacio entre palets), logrando incluso mayor densidad que Drive-in y garantizando FIFO (primero en entrar, primero en salir). Por su elevado costo, se reserva para referencias Tipo A de altísima rotación (p. ej., 200 palets de un mismo SKU líder).`,
+        distractors: [
+          ``,
+          `Cada calle o canal dinámico debe llevar una sola referencia, su flujo es FIFO (no LIFO) y jamás se justifica para productos Tipo C de 1–3 palets.`,
+          `Los rodillos operan por gravedad (no son motorizados verticales) y las tuberías largas corresponden a estantería Cantilever.`,
+          `Es falso: la dinámica es sumamente costosa y demanda alto mantenimiento en sus rodillos.`
+        ]
+      },
+      {
+        id: 13,
+        cat: `sistemas`,
+        topic: `Pérdida de nivel en dinámica`,
+        schematic: `gravitySlopeLevelLoss`,
+        schematicCode: `ESQ-13`,
+        schematicTitle: `Impacto de la pendiente en altura útil`,
+        schematicCaption: `Comparativa de alzado bajo la misma altura de techo: 5 niveles horizontales (selectiva) vs. 4 niveles por inclinación (dinámica).`,
+        specs: [
+          { k: `Pendiente típica`, v: `5%–10% (máx. 15%)` },
+          { k: `Efecto vertical`, v: `Pierde 1 nivel superior` }
+        ],
+        title: `Si en un CEDI caben 5 niveles de altura con estantería selectiva, ¿por qué al instalar estantería dinámica en la misma bodega normalmente solo se logran 4 niveles?`,
+        context: `La restricción de altura de la nave y la capacidad máxima del mástil del montacargas permanecen idénticas.`,
+        options: [
+          `Porque la inclinación requerida para que el palet ruede por gravedad (entre 5% y 15%) consume altura a lo largo de la profundidad del canal, haciendo perder el nivel superior.`,
+          `Porque los rodillos de la estantería dinámica duplican el espesor de cada viga naranja, ocupando el espacio de un piso completo.`,
+          `Porque las horquillas del montacargas no pueden inclinarse hacia atrás por encima del cuarto nivel en pasillos FIFO.`,
+          `Porque los carros satélites necesitan una pendiente mínima del 20% en el techo para retornar vacíos al pasillo de entrada.`
+        ],
+        correct: 0,
+        correctWhy: `Para que los palets deslicen por gravedad desde el extremo de carga hasta el de descarga, cada canal debe llevar una pendiente (habitualmente entre 5% y 10%, hasta un 15% máximo). Ese desnivel acumulado en canales profundos obliga a sacrificar normalmente un nivel completo en la parte superior.`,
+        distractors: [
+          ``,
+          `La pérdida de nivel se debe a la caída geométrica de la pendiente a lo largo del canal profundo, no al espesor individual de los largueros.`,
+          `El mástil llega a la misma cota en ambos casos; es la geometría inclinada del canal la que impide ubicar un quinto nivel en la zona alta.`,
+          `Precisamente el carro satélite elimina la pendiente (trabaja horizontalmente) para recuperar ese nivel superior perdido en la dinámica.`
+        ]
+      },
+      {
+        id: 14,
+        cat: `sistemas`,
+        topic: `Límite de altura por montacargas`,
+        schematic: `mastHeightLimit`,
+        schematicCode: `ESQ-14`,
+        schematicTitle: `Restricción de altura en operación manual`,
+        schematicCaption: `La estructura metálica admite 35–40 m, pero la elevación del mástil de un montacargas convencional restringe la operación.`,
+        specs: [
+          { k: `Potencial acero`, v: `35–40 m` },
+          { k: `Tope mástil`, v: `~15–17 m máx.` }
+        ],
+        title: `¿Qué elemento determina realmente la altura máxima operativa de una estantería convencional o dinámica servida por montacargas?`,
+        context: `Aunque técnicamente el acero permitiría erigir pórticos de 35 o 40 metros, en CEDIs convencionales no se alcanzan esas cotas.`,
+        options: [
+          `La capacidad de elevación del mástil del montacargas, cuyo alcance máximo llega alrededor de los 15 a 17 metros.`,
+          `La resistencia a compresión de las estibas de madera, que se fracturan si se almacenan por encima de los 10 metros de altura.`,
+          `El número de dobleces del pie de puntal, que impide construir estructuras metálicas por encima de 12 metros.`,
+          `La longitud máxima de la malla anticaídas trasera comercializada para cierres de bodega.`
+        ],
+        correct: 0,
+        correctWhy: `Físicamente se puede construir una estantería de 35 o 40 metros, pero quien impone el límite práctico en operación con montacargas es la capacidad de alcance del mástil: incluso los montacargas más altos llegan aproximadamente entre 15 y 17 metros.`,
+        distractors: [
+          ``,
+          `En estantería, cada nivel de vigas soporta sus propias estibas de forma independiente; el peso de los niveles altos no aplasta los palets bajos.`,
+          `Los racks autoportantes demuestran que el acero soporta perfectamente 30, 35 y hasta 40 metros cuando se operan con transelevadores.`,
+          `La malla anticaídas es un accesorio modular de seguridad que en ningún caso limita la altura estructural del almacén.`
+        ]
+      },
+      {
+        id: 15,
+        cat: `sistemas`,
+        topic: `Estantería Cantilever`,
+        schematic: `cantileverArms`,
+        schematicCode: `ESQ-15`,
+        schematicTitle: `Estantería Cantilever de brazos regulables`,
+        schematicCaption: `Columna central con perforaciones tipo gota y brazos en voladizo configurables para cargas largas sin obstáculo frontal.`,
+        specs: [
+          { k: `Uso principal`, v: `Extradimensionados` },
+          { k: `Modularidad`, v: `2, 3 o 5 brazos` }
+        ],
+        title: `¿Para qué clase de mercancía está diseñada la estantería Cantilever y qué ventaja de flexibilidad presenta frente a la estantería selectiva tradicional?`,
+        context: `Se observa habitualmente en secciones de construcción (tubos, varillas, maderas) o almacenamiento de muebles largos.`,
+        options: [
+          `Para productos extradimensionados y largos (tubos, maderas, varillas, muebles); permite utilizar 2, 3 o 5 brazos encajados en gotas según el largo de la carga, sin módulos rígidos fijos.`,
+          `Para cajas pequeñas de alta rotación en venta directa; permite iluminar luces Pick-to-Light en el frente mientras se reabastece por detrás.`,
+          `Para palets homogéneos de consumo masivo (papel higiénico o galletas); elimina pasillos mediante túneles donde entra el montacargas.`,
+          `Para cargas en costales granulados; incorpora rodillos inclinados continuos que evitan el atascamiento de fibras.`
+        ],
+        correct: 0,
+        correctWhy: `La Cantilever se emplea específicamente para mercancías extradimensionadas o muy largas (tuberías, varillas, maderas, muebles). A diferencia de la selectiva (cuya ubicación tiene un ancho fijo difícil de contraer o ampliar), la Cantilever usa brazos en voladizo que cambian fácilmente de posición en las gotas, pudiendo usar 2, 3 o hasta 5 brazos según el producto.`,
+        distractors: [
+          ``,
+          `Describe el sistema Carton Flow con Pick-to-Light para picking por unidades, no la Cantilever.`,
+          `Describe la estantería Drive-in para consumo masivo paletizado, donde además existen columnas frontales que impedirían cargar tubos largos.`,
+          `Confunde Cantilever con estantería dinámica de rodillos (la cual además se atasca con costales fibrosos).`
+        ]
+      },
+      {
+        id: 16,
+        cat: `sistemas`,
+        topic: `Carton Flow`,
+        schematic: `cartonFlowStation`,
+        schematicCode: `ESQ-16`,
+        schematicTitle: `Estación Carton Flow (Picking dinámico)`,
+        schematicCaption: `Estructura ligera de doble cara: abastecimiento de cajas por la cara posterior y extracción por unidades en la cara frontal.`,
+        specs: [
+          { k: `Unidad de salida`, v: `Cajas / unidades` },
+          { k: `Flujo operativo`, v: `Reabastece atrás, pica adelante` }
+        ],
+        title: `¿En qué operación logística resulta idónea la estantería Carton Flow (picking dinámico) y cómo separa las tareas de abastecimiento y alistamiento?`,
+        context: `Empresas de venta directa o catálogo (como Novaventa, que renuevan referencias cada 21 días) procesan miles de líneas de unidades sueltas.`,
+        options: [
+          `En operaciones exhaustivas de picking por unidades con muchas referencias; separa físicamente los flujos reabasteciendo cajas por la parte posterior mientras el operario realiza el picking frontal sin interferencias.`,
+          `En almacenamiento masivo de estibas de 1 tonelada; el operario conduce un montacargas contrapesado dentro de cada nivel para retirar palets completos.`,
+          `En mercancía extradimensionada de ferretería; utiliza brazos en voladizo ajustables para sostener rollos de varilla sobre rodillos ligeros.`,
+          `En bodegas autoportantes de 35 metros; un transelevador extrae simultáneamente cajas individuales desde pasillos de 1,4 metros.`
+        ],
+        correct: 0,
+        correctWhy: `El Carton Flow utiliza puntales y vigas de menor resistencia que el rack de palets para sostener pistas inclinadas de cajas. Es ideal para picking exhaustivo por unidades con gran cantidad de referencias (como venta directa o e-commerce de catálogo), porque permite reabastecer cajas cómodamente por detrás mientras el alistador toma unidades por el frente en un sistema compacto.`,
+        distractors: [
+          ``,
+          `El Carton Flow es para cajas y picking de unidades, con estructura ligera; no soporta palets de 1 tonelada ni ingreso de montacargas.`,
+          `Confunde Carton Flow con estantería Cantilever.`,
+          `Confunde Carton Flow (manual en piso de picking) con un AS/RS transelevador de 35 metros para palets.`
+        ]
+      },
+      {
+        id: 17,
+        cat: `sistemas`,
+        topic: `Pick-to-Light en Carton Flow`,
+        schematic: `cartonFlowPickToLight`,
+        schematicCode: `ESQ-17`,
+        schematicTitle: `Integración Carton Flow + Pick-to-Light`,
+        schematicCaption: `Señalización luminosa en la cara frontal indicando posición y cantidad exacta de unidades a extraer en cada pedido.`,
+        specs: [
+          { k: `Interfaz frontal`, v: `Displays luminosos` },
+          { k: `Beneficio`, v: `Velocidad y cero cruce` }
+        ],
+        title: `¿Qué aporta la integración de tecnología Pick-to-Light sobre la cara frontal de una estantería Carton Flow?`,
+        context: `El operario recorre el frente compacto de múltiples referencias pequeñas sin consultar listas impresas extensas.`,
+        options: [
+          `Ilumina exactamente la ubicación y cantidad de unidades a recoger en el frente compacto mientras el equipo de surtido reabastece cajas por detrás sin estorbar la operación.`,
+          `Controla de forma remota la carga eléctrica de los carros satélites que circulan dentro de túneles profundos de 10 palets.`,
+          `Mide la deflexión de los largueros de 2 toneladas y enciende una alarma si un palet quedó descentrado respecto a las gotas.`,
+          `Activa motores en los rodillos del Carton Flow para devolver las cajas sobrantes hacia el pasillo posterior en flujo LIFO.`
+        ],
+        correct: 0,
+        correctWhy: `Al combinar Carton Flow con Pick-to-Light, los visores luminosos montados en las vigas frontales señalan al instante qué referencia y cuántas unidades extraer, acelerando el picking intensivo por unidades en empresas como Novaventa, mientras las cajas nuevas entran por gravedad desde la parte posterior.`,
+        distractors: [
+          ``,
+          `El control remoto y los contactos eléctricos corresponden al sistema de carros satélites (Radio Shuttle) para palets.`,
+          `Pick-to-Light es un sistema de guiado para alistamiento de pedidos, no un sensor estructural de deflexión de vigas.`,
+          `Las pistas de Carton Flow operan por gravedad en sentido único (atrás hacia adelante, FIFO), no mediante motores reversibles LIFO.`
+        ]
+      },
+      {
+        id: 18,
+        cat: `sistemas`,
+        topic: `Escala de densidad`,
+        schematic: `densityLadder`,
+        schematicCode: `ESQ-18`,
+        schematicTitle: `Espectro de densidad de almacenamiento`,
+        schematicCaption: `Progresión comparativa de capacidad en la misma superficie al reducir pasillos y ganar profundidad o altura.`,
+        specs: [
+          { k: `Menor densidad`, v: `Selectiva simple` },
+          { k: `Máxima densidad`, v: `Automática (>30 m)` }
+        ],
+        title: `Ordenando los sistemas de almacenamiento desde la menor hasta la mayor densidad de almacenamiento alcanzable en un CEDI, ¿cuál secuencia es técnicamente correcta?`,
+        context: `Considere tanto el aprovechamiento por reducción de pasillos y profundidad como el aprovechamiento en altura vertical.`,
+        options: [
+          `Selectiva simple → Selectiva doble profundidad → Drive-in → Dinámica / Carro Satélite → Automática con transelevadores.`,
+          `Drive-in → Selectiva doble profundidad → Selectiva simple → Automática con transelevadores → Dinámica por gravedad.`,
+          `Selectiva simple → Dinámica por gravedad → Cantilever → Selectiva doble profundidad → Drive-in.`,
+          `Automática con transelevadores → Carro Satélite → Dinámica → Drive-in → Selectiva simple.`
+        ],
+        correct: 0,
+        correctWhy: `Desde la selectiva simple hacia la automática aumenta progresivamente la densidad de almacenamiento: primero la selectiva simple (1 palet profundo y muchos pasillos), luego doble profundidad (2 palets), después Drive-in (elimina pasillos), luego dinámica/carro satélite (acuñamiento total sin holguras; el satélite conserva el último nivel), y finalmente la automática (pasillos de 1,4–1,8 m y >30 m de altura).`,
+        distractors: [
+          ``,
+          `Coloca Drive-in con menor densidad que la selectiva simple, lo cual es exactamente opuesto a su razón de ser.`,
+          `Ubica la dinámica por debajo de la selectiva doble profundidad e incluye Cantilever en medio de la escala paletizada.`,
+          `Invierte por completo el orden, colocando la solución de máxima densidad (automática) como la de menor densidad.`
+        ]
+      },
+      {
+        id: 19,
+        cat: `reglas`,
+        topic: `Secuencia de carga en viga`,
+        schematic: `beamLoadingSequence`,
+        schematicCode: `ESQ-19`,
+        schematicTitle: `Secuencia de estiba en larguero de 3 posiciones`,
+        schematicCaption: `Comparación entre carga correcta (extremos primero, centro al final) vs. carga central aislada durante meses.`,
+        specs: [
+          { k: `Orden correcto`, v: `1° extremos, 2° centro` },
+          { k: `Efecto error`, v: `Curvatura y daño uña` }
+        ],
+        title: `En un larguero con capacidad para 3 palets a lo largo, ¿en qué orden deben almacenarse las estibas y qué ocurre si se deja un único palet en el centro durante varios meses?`,
+        context: `Un operario coloca primero un palet pesado en la posición central del larguero dejando libres ambos extremos.`,
+        options: [
+          `Deben colocarse primero los extremos y luego el centro; dejar el peso solo en el medio durante meses tiende a curvar la viga y daña las uñas que encajan en las gotas del puntal.`,
+          `Debe cargarse primero el centro y después los extremos para equilibrar sísmicamente el bastidor antes de someter a torsión los puntales.`,
+          `Es indiferente el orden porque una viga metálica tiene resistencia uniforme, por lo que una carga central prolongada solo afecta al separador de marcos.`,
+          `Deben colocarse siempre los tres palets pegados al extremo izquierdo para acortar el brazo de palanca sobre el pie de puntal.`
+        ],
+        correct: 0,
+        correctWhy: `Aunque una viga tiene resistencia uniforme a lo largo de su luz, concentrar un palet durante meses en el centro (donde el momento flector es máximo) tiende a generar una curvatura permanente en el larguero y termina dañando la uña en la gota del puntal. Siempre se cargan primero los extremos y al final el centro.`,
+        distractors: [
+          ``,
+          `Es el error operativo típico: cargar el centro primero maximiza la flexión de la viga justo en la zona más vulnerable.`,
+          `Aunque la viga sea uniforme en material, la flexión mecánica es máxima en el punto medio del claro y compromete directamente la uña y la gota, no el separador.`,
+          `Dejar los palets pegados a un lado o sin holguras iguales dificulta las maniobras del montacargas y desequilibra el centrado correcto.`
+        ]
+      },
+      {
+        id: 20,
+        cat: `reglas`,
+        topic: `Capacidad nominal de viga`,
+        schematic: `beam2TonCapacity`,
+        schematicCode: `ESQ-20`,
+        schematicTitle: `Distribución uniforme de 2 toneladas`,
+        schematicCaption: `Larguero especificado para 2 toneladas: 2 palets de 1 t distribuidos vs. carga puntual concentrada de 2 t en el centro.`,
+        specs: [
+          { k: `Capacidad viga`, v: `2 t (uniformes)` },
+          { k: `Carga válida`, v: `2 palets × 1 t` }
+        ],
+        title: `Un larguero tiene una capacidad nominal de 2 toneladas para alojar dos posiciones de palet. ¿Es seguro colocar un único palet de 2 toneladas en el centro del larguero?`,
+        context: `El supervisor de turno sostiene que «2 toneladas son iguales sin importar si van en un palet o en dos».`,
+        options: [
+          `No; la capacidad de 2 toneladas corresponde a carga uniformemente distribuida (dos palets de 1 tonelada). Concentrar 2 toneladas en el centro curva la viga y daña el amarre en la gota.`,
+          `Sí, porque el acero del larguero está certificado para 2 toneladas totales sin importar en cuántos puntos se aplique la carga.`,
+          `Sí, siempre y cuando el palet de 2 toneladas se ubique junto al protector de bastidor y no exceda las dimensiones de 1 × 1,2 metros.`,
+          `No, porque ningún larguero selectivo soporta más de 1 tonelada acumulada en toda su longitud entre dos puntales.`
+        ],
+        correct: 0,
+        correctWhy: `La capacidad nominal de un larguero (p. ej., 2 toneladas) se calcula para carga uniformemente repartida (dos palets de 1 tonelada centrados en sus ubicaciones). Concentrar las 2 toneladas en un solo punto medio duplica el esfuerzo de flexión en el centro, curvando el perfil y dañando el encastre en la gota del puntal.`,
+        distractors: [
+          ``,
+          `Error de estática muy común: la capacidad de una viga ante carga uniformemente distribuida (UDL) no equivale a la misma carga concentrada en el centro.`,
+          `El protector de bastidor está en el piso y el tamaño de 1 × 1,2 m no evita que 2 t concentradas deformen la viga.`,
+          `El ejemplo explícito indica una viga capaz de soportar 2 toneladas totales, repartidas en dos estibas de 1 tonelada.`
+        ]
+      },
+      {
+        id: 21,
+        cat: `reglas`,
+        topic: `Centrado y holguras`,
+        schematic: `palletCenteringError`,
+        schematicCode: `ESQ-21`,
+        schematicTitle: `Riesgo por estiba descentrada o pegada`,
+        schematicCaption: `Comparativa de holguras uniformes frente a palet desplazado hacia un extremo y expuesto al roce de horquillas.`,
+        specs: [
+          { k: `Regla de espacio`, v: `Holguras iguales` },
+          { k: `Riesgo clave`, v: `Caída de palet por roce` }
+        ],
+        title: `¿Qué riesgos operativos genera almacenar los palets descentrados hacia un lado del larguero o demasiado pegados entre sí?`,
+        context: `En una inspección se observa un palet desplazado lateralmente sobre el larguero y otros dos prácticamente tocándose en el centro.`,
+        options: [
+          `Un palet descentrado puede ser rozado por el montacargas y caer de la viga dañando mercancía y estantería; dejarlos muy pegados dificulta la maniobra de horquillas, por lo que deben quedar centrados con espacios iguales.`,
+          `Un palet descentrado mejora la transferencia directa de peso al puntal más cercano, pero impide que funcione el Pick-to-Light en el nivel superior.`,
+          `Dejar los palets muy pegados entre sí previene el pandeo sísmico del bastidor y solo está prohibido en estanterías Cantilever.`,
+          `El descentrado únicamente representa un riesgo estético si las cajas no sobresalen de los 20 cm del separador de marcos.`
+        ],
+        correct: 0,
+        correctWhy: `Los palets deben almacenarse centrados dejando las mismas unidades de espacio tanto en los extremos como en el medio. Si quedan descentrados, un roce accidental del montacargas puede sacarlos de la viga y derribar toda la carga; si quedan demasiado pegados, obstaculizan la inserción y extracción segura de las horquillas.`,
+        distractors: [
+          ``,
+          `El descentrado vuelve inestable el apoyo del patín del palet sobre las vigas y no guarda relación con Pick-to-Light.`,
+          `Pegar palets no aporta estabilidad sísmica y dificulta la operación del montacargas en estanterías selectivas.`,
+          `El peligro real no es estético sino la caída de un palet completo desde altura ante un mínimo contacto lateral del montacargas.`
+        ]
+      },
+      {
+        id: 22,
+        cat: `reglas`,
+        topic: `Llenado en Drive-in`,
+        schematic: `driveInFillSequence`,
+        schematicCode: `ESQ-22`,
+        schematicTitle: `Secuencia de llenado en túnel Drive-in`,
+        schematicCaption: `Trayectoria obligatoria del montacargas dentro del carril para evitar colisiones de mástil con ménsulas y puntales.`,
+        specs: [
+          { k: `Sentido vertical`, v: `Abajo hacia arriba` },
+          { k: `Sentido profundo`, v: `Atrás hacia adelante` }
+        ],
+        title: `Al iniciar el llenado de un túnel vacío en una estantería Drive-in, ¿cuál es la secuencia correcta que debe seguir el operario del montacargas?`,
+        context: `El túnel cuenta con 3 niveles en altura y 4 posiciones de profundidad, con ménsulas laterales estrechas para apoyar los palets.`,
+        options: [
+          `Llenar de abajo hacia arriba y de atrás hacia adelante, ingresando lento y perfectamente alineado para no golpear los puntales del túnel.`,
+          `Llenar de arriba hacia abajo y de adelante hacia atrás para mantener bajo el centro de gravedad mientras el túnel está vacío.`,
+          `Llenar primero todas las posiciones frontales de los tres niveles y luego empujar los palets hacia el fondo con la horquilla.`,
+          `Llenar de abajo hacia arriba desde el frente hacia atrás extendiendo una horquilla telescópica desde fuera del pasillo.`
+        ],
+        correct: 0,
+        correctWhy: `La estantería Drive-in se llena estrictamente de abajo hacia arriba y de atrás hacia adelante. Si se llenara primero el frente o los niveles altos en posiciones delanteras, el mástil y el cuerpo del montacargas quedarían bloqueados para acceder a las posiciones posteriores. Además debe maniobrarse despacio por la estrechez del túnel.`,
+        distractors: [
+          ``,
+          `Llenar adelante o arriba primero bloquea físicamente el paso del mástil hacia el fondo del túnel.`,
+          `Empujar palets dentro de un Drive-in arrastra y descarrila las estibas de los rieles laterales, además de dañar la mercancía.`,
+          `El montacargas en Drive-in debe ingresar físicamente dentro del túnel; las horquillas telescópicas de doble profundidad no alcanzan 4 posiciones.`
+        ]
+      },
+      {
+        id: 23,
+        cat: `reglas`,
+        topic: `Dimensiones de estiba en dinámica`,
+        schematic: `dynamicOverhangCollision`,
+        schematicCode: `ESQ-23`,
+        schematicTitle: `Restricción de estiba en rodillos`,
+        schematicCaption: `Palet estándar (1 × 1,2 m) con cajas sobresalientes impactando la mercancía de la estiba detenida en el asegurador.`,
+        specs: [
+          { k: `Palet estándar`, v: `1 × 1,2 m` },
+          { k: `Tolerancia rebose`, v: `0 cm (nulo)` }
+        ],
+        title: `¿Por qué en una estantería dinámica por gravedad está estrictamente prohibido que las cajas sobresalgan de las dimensiones del palet de madera (1 × 1,2 m)?`,
+        context: `En selectiva simple un ligero desbordamiento suele tolerarse, pero al migrar a rodillos por gravedad genera mermas continuas.`,
+        options: [
+          `Porque al deslizarse por los rodillos hasta el tope final, los palets chocan entre sí: si las cajas sobresalen, golpean directamente contra la mercancía de la estiba anterior y la dañan.`,
+          `Porque cualquier caja que sobresalga activa el freno de emergencia del carro satélite impidiendo el conteo cíclico.`,
+          `Porque las cajas sobresalientes rozan contra el separador de marcos de 20 cm que divide cada rodillo interno.`,
+          `Porque el ancho útil entre las uñas y las gotas de una viga dinámica es exactamente igual a 1 metro sin margen lateral.`
+        ],
+        correct: 0,
+        correctWhy: `En estantería dinámica, los palets ruedan por gravedad hasta quedar acuñados unos contra otros al final del canal. Si la carga está dentro de la huella del palet (1 × 1,2 m), la madera del palet hace tope contra la madera del palet siguiente; si las cajas sobresalen, impactan caja contra caja dañando el producto.`,
+        distractors: [
+          ``,
+          `Confunde estantería dinámica por gravedad con carro satélite automatizado.`,
+          `El separador de marcos de 20 cm pertenece a estanterías selectivas espalda con espalda, no al interior de canales de rodillos.`,
+          `Las uñas y gotas conectan las vigas al puntal; el daño por rebose ocurre por colisión longitudinal entre estibas dentro del canal.`
+        ]
+      },
+      {
+        id: 24,
+        cat: `reglas`,
+        topic: `Fibras y atascamiento en dinámica`,
+        schematic: `dynamicSackJam`,
+        schematicCode: `ESQ-24`,
+        schematicTitle: `Falla operativa con costales en rodillos`,
+        schematicCaption: `Desprendimiento de tiras/fibras de costales que frenan los rodillos y detienen el palet a mitad del túnel.`,
+        specs: [
+          { k: `Causa raíz`, v: `Tiras de costales` },
+          { k: `Riesgo humano`, v: `Atrapamiento en canal` }
+        ],
+        title: `¿Qué falla operativa y de seguridad grave se presentó en casos reales (como en bodegas de alimento animal en costales) al utilizar estantería dinámica por gravedad?`,
+        context: `Los productos se despachaban paletizados en bultos o costales tejidos sobre estanterías de rodillos.`,
+        options: [
+          `Los costales soltaban tiras/fibras que se enredaban en los rodillos frenándolos; los palets se atascaban a mitad del canal y obligaban a un operario a trepar para empujarlos con altísimo riesgo de quedar atrapado.`,
+          `Los costales deslizaban demasiado rápido sobre los rodillos, rompiendo siempre la malla anticaídas trasera en el extremo de carga.`,
+          `El peso concentrado de los costales doblaba las gotas de los brazos Cantilever impidiendo la extracción con Pick-to-Light.`,
+          `Los rodillos metálicos se elevaban por la humedad del alimento animal convirtiendo el flujo FIFO en un sistema LIFO.`
+        ],
+        correct: 0,
+        correctWhy: `Como muestra la experiencia real en empresas como Soya, los costales desprenden hilachas o tiras que se engarzan en los ejes de los rodillos, frenándolos. Cuando el palet se atasca en medio del túnel, exige mantenimiento constante y genera la peligrosa práctica de que un operario ingrese al canal a empujar el palet, exponiéndose a atrapamiento.`,
+        distractors: [
+          ``,
+          `El problema documentado no fue exceso de velocidad sino frenado y atascamiento por enredo de fibras; además al final actúa un asegurador, no una malla anticaídas.`,
+          `Mezcla tres sistemas distintos (Cantilever, Pick-to-Light y gotas) ajenos al atasco de rodillos con costales.`,
+          `La humedad no invierte una pendiente de gravedad de FIFO a LIFO; el fallo mecánico específico fue el bloqueo de los rodillos por tiras de costal.`
+        ]
+      },
+      {
+        id: 25,
+        cat: `reglas`,
+        topic: `Mantenimiento y vida útil`,
+        schematic: `uprightForcesImpact`,
+        schematicCode: `ESQ-25`,
+        schematicTitle: `Impacto económico de los protectores`,
+        schematicCaption: `Comparativa de ciclo de vida del puntal con protección basal frente a exposición directa a impactos de montacargas.`,
+        specs: [
+          { k: `Con protectores`, v: `15–20 años` },
+          { k: `Sin protectores`, v: `3–5 años` }
+        ],
+        title: `¿Cuál es la diferencia en vida útil de los puntales de una estantería cuando se instalan protectores adecuados frente a operar sin ellos?`,
+        context: `Una gerencia evalúa omitir los protectores de puntal y bastidor para recortar el presupuesto inicial de montaje del CEDI.`,
+        options: [
+          `Con protectores, la estantería puede durar de 15 a 20 años; sin protectores, los golpes de montacargas obligan a cambiar puntales cada 3 a 5 años.`,
+          `Con protectores, la estantería pasa de durar 5 años a un máximo de 7 años, y solo se requiere proteger el nivel superior.`,
+          `Los protectores únicamente evitan rayones estéticos en la pintura azul, sin modificar la vida útil estructural de 30 años del rack.`,
+          `Sin protectores, los largueros pierden su capacidad de 2 toneladas en 6 meses aunque no exista tráfico de montacargas en el pasillo.`
+        ],
+        correct: 0,
+        correctWhy: `Todas las estanterías deben contar obligatoriamente con protectores de puntal o bastidor. Mientras una estantería bien protegida tiene una vida útil de entre 15 y 20 años, la ausencia de protectores expone los puntales a golpes horizontales de montacargas que exigen cambiarlos cada 3 a 5 años.`,
+        distractors: [
+          ``,
+          `Subestima gravemente el impacto (la vida útil real protegida alcanza 15–20 años) y los protectores siempre van en el piso, nunca en el nivel superior.`,
+          `Minimiza el golpe horizontal de un montacargas a un daño estético, cuando en realidad compromete la estabilidad y acorta la vida útil a 3–5 años.`,
+          `El deterioro prematuro del puntal ocurre precisamente por colisiones del montacargas en operación, no de forma espontánea sin tráfico.`
+        ]
+      },
+      {
+        id: 26,
+        cat: `automatizacion`,
+        topic: `Carro Satélite vs. Dinámica`,
+        schematic: `shuttleVsGravity`,
+        schematicCode: `ESQ-26`,
+        schematicTitle: `Carro Satélite (horizontal) vs. Dinámica (inclinada)`,
+        schematicCaption: `Comparación en alzado: al eliminar la pendiente de 5%–15%, el sistema Radio Shuttle recupera el nivel superior perdido.`,
+        specs: [
+          { k: `Pendiente requerida`, v: `0% (horizontal)` },
+          { k: `Ganancia clave`, v: `No pierde último nivel` }
+        ],
+        title: `¿Qué ventaja decisiva de densidad vertical ofrece un sistema de Carro Satélite (Radio Shuttle) frente a una estantería dinámica por gravedad con canales de 10 palets?`,
+        context: `Ambas tecnologías permiten canales profundos para referencias Tipo A y algunas Tipo B con alta densidad horizontal.`,
+        options: [
+          `Al operar sobre rieles completamente horizontales sin inclinación (5%–15%), el Carro Satélite no pierde el último nivel superior de la estantería, maximizando los palets por metro cuadrado.`,
+          `El Carro Satélite emplea una pendiente del 25% que le permite construir canales de hasta 40 metros de altura sin necesidad de montacargas.`,
+          `El Carro Satélite elimina los rieles internos dejando cada palet suspendido en brazos Cantilever, duplicando la capacidad de cada nivel.`,
+          `El Carro Satélite permite mezclar 10 referencias diferentes en un mismo canal de 10 palets sin necesidad de reacomodar las estibas frontales.`
+        ],
+        correct: 0,
+        correctWhy: `Tanto la estantería dinámica como el Carro Satélite alojan canales profundos (p. ej., 10 palets) de una misma referencia, pero la dinámica necesita entre 5% y 15% de inclinación y por ello pierde un nivel en la parte superior. El Carro Satélite trabaja horizontalmente, conservando ese último nivel y maximizando la densidad de almacenamiento.`,
+        distractors: [
+          ``,
+          `El Carro Satélite no tiene pendiente ni alcanza 40 m solo (lo sirve un montacargas en la entrada del canal); los 35–40 m corresponden al transelevador.`,
+          `El satélite se desplaza precisamente sobre rieles dentro del canal, no sobre brazos Cantilever.`,
+          `Al igual que la dinámica, cada canal profundo del Carro Satélite debe contener la misma referencia.`
+        ]
+      },
+      {
+        id: 27,
+        cat: `automatizacion`,
+        topic: `Operación y conteo del Shuttle`,
+        schematic: `radioShuttleWorkflow`,
+        schematicCode: `ESQ-27`,
+        schematicTitle: `Ciclo paralelo montacargas + Carro Satélite`,
+        schematicCaption: `El carrito eléctrico trabaja dentro del carril (separando palets 1–5 cm) mientras el montacargas busca la siguiente estiba.`,
+        specs: [
+          { k: `Espaciado palets`, v: `1–5 cm entre sí` },
+          { k: `Función extra`, v: `Inventarios cíclicos` }
+        ],
+        title: `Durante la operación diaria con Carro Satélite, ¿por qué aumenta la velocidad logística y qué tarea adicional de gestión de inventario puede ejecutar el robot?`,
+        context: `El operario controla el carro satélite de forma remota y lo traslada entre canales con el mismo montacargas.`,
+        options: [
+          `El montacargas solo deposita el palet en la entrada y mientras el satélite se interna a almacenarlo (dejando 1–5 cm entre palets), el montacargas ya va por otro palet; además, el satélite realiza inventarios cíclicos.`,
+          `El montacargas entra detrás del satélite por el túnel para verificar visualmente cada código de barras, aumentando la velocidad al eliminar el control remoto.`,
+          `El satélite sale volando autónomamente entre pasillos sin intervención del montacargas y pesa cada caja para facturar directamente al cliente.`,
+          `El satélite empuja todos los palets a la vez sin contacto eléctrico, eliminando la necesidad de que la estructura metálica sea autoportante.`
+        ],
+        correct: 0,
+        correctWhy: `El carro satélite (equipado con contactos eléctricos para su carga/operación y manejado por control remoto) se traslada entre carriles mediante el montacargas. Al almacenar, el montacargas solo deja el palet al inicio del canal y queda libre de inmediato para ir por el siguiente mientras el robot lo lleva al fondo (guardando 1–5 cm entre palets). Además, puede programarse para contar palets y ejecutar inventarios cíclicos.`,
+        distractors: [
+          ``,
+          `El montacargas nunca entra al túnel en un sistema Radio Shuttle; esa es precisamente la gran diferencia de velocidad respecto al Drive-in.`,
+          `El carro satélite se traslada de un canal a otro con el montacargas; no cambia de pasillo ni nivel por sí solo.`,
+          `El satélite sí utiliza contactos eléctricos para operar y sí levanta/transporta cada palet individualmente sobre sus rieles.`
+        ]
+      },
+      {
+        id: 28,
+        cat: `automatizacion`,
+        topic: `Transelevadores y pasillos`,
+        schematic: `asrsNarrowAisle`,
+        schematicCode: `ESQ-28`,
+        schematicTitle: `Pasillo transelevador vs. pasillo montacargas`,
+        schematicCaption: `Reducción drástica de anchura de pasillo (1,4–1,8 m frente a 2,4–4,0 m) combinada con almacenamiento superior a 30 metros.`,
+        specs: [
+          { k: `Pasillo automático`, v: `1,4–1,8 m` },
+          { k: `Pasillo montacargas`, v: `2,4–4,0 m` }
+        ],
+        title: `¿Por qué una bodega automática con transelevadores logra la máxima densidad de almacenamiento por metro cuadrado comparada con cualquier solución con montacargas?`,
+        context: `Se comparan 1.000 m² operados con montacargas convencionales frente a 1.000 m² con transelevadores robotizados.`,
+        options: [
+          `Porque permite alcanzar alturas de 30 a 40 m (11–12+ niveles) y reduce el ancho de los pasillos a solo 1,4–1,8 m, frente a los 2,4–4,0 m que exige el giro de un montacargas.`,
+          `Porque elimina absolutamente todos los pasillos entre estanterías como un Drive-in, aunque limita la altura total del edificio a 15 metros.`,
+          `Porque sustituye todos los puntales y largueros por grúas puente suspendidas del techo sin requerir bastidores metálicos.`,
+          `Porque utiliza carritos satélites manuales dentro de pasillos de 4,0 metros para reducir la inversión inicial.`
+        ],
+        correct: 0,
+        correctWhy: `La solución automática con transelevadores optimiza simultáneamente las dos dimensiones clave de la densidad: en altura llega a 11 o 12+ niveles superando los 30–40 metros (donde cada nivel mide >2,4 m), y en planta estrecha los pasillos a 1,4–1,8 metros porque el robot no necesita girar como un montacargas (que exige mínimo 2,4 m y hasta 4,0 m).`,
+        distractors: [
+          ``,
+          `Los transelevadores sí requieren pasillos (estrechos, de 1,4–1,8 m) y su mayor ventaja vertical es superar ampliamente los 15 m hasta 30–40 m.`,
+          `Las bodegas automáticas se basan en estanterías metálicas de alta precisión (incluso autoportantes), no en ausencia de bastidores.`,
+          `Un pasillo de 4,0 metros corresponde a montacargas convencionales de gran radio de giro y desperdicia área.`
+        ]
+      },
+      {
+        id: 29,
+        cat: `automatizacion`,
+        topic: `Ciclos combinados del AS/RS`,
+        schematic: `asrsCombinedCycle`,
+        schematicCode: `ESQ-29`,
+        schematicTitle: `Algoritmo de ciclo combinado del transelevador`,
+        schematicCaption: `El transelevador ingresa con palet de abastecimiento y retorna con palet de despacho en un mismo recorrido.`,
+        specs: [
+          { k: `Operación`, v: `100% computarizada` },
+          { k: `Eficiencia`, v: `Va lleno y vuelve lleno` }
+        ],
+        title: `¿Por qué el transelevador automático supera en eficiencia energética y productividad al montacargas convencional durante los ciclos de abastecimiento y despacho?`,
+        context: `A pesar de su alta inversión inicial, el sistema automatizado se amortiza a lo largo del tiempo por eficiencia y confiabilidad de inventario.`,
+        options: [
+          `Porque al ser operado por algoritmos computarizados ejecuta ciclos combinados: entra lleno almacenando un palet y regresa lleno despachando otro, eliminando recorridos vacíos y errores humanos.`,
+          `Porque un operario viaja dentro de la cabina del transelevador a 35 m de altura seleccionando manualmente cajas sueltas con Pick-to-Light.`,
+          `Porque el transelevador viaja siempre vacío en el trayecto de retorno para ahorrar energía eléctrica en los frenos regenerativos.`,
+          `Porque no requiere mantenimiento ni sistemas de información WMS, ya que almacena los palets aleatoriamente sin registro digital.`
+        ],
+        correct: 0,
+        correctWhy: `El transelevador no lo opera una persona sino un computador mediante algoritmos de optimización. Mientras un montacargas suele realizar trayectos en vacío tras depositar o retirar una estiba, el transelevador «siempre va lleno y vuelve lleno» (ciclo combinado de abastecimiento + despacho), ahorrando energía y maximizando la confiabilidad del inventario.`,
+        distractors: [
+          ``,
+          `El transelevador automático es no tripulado (ningún operario viaja dentro del pasillo estrecho) y maneja unidades paletizadas, no picking manual en altura.`,
+          `Viajar vacío de regreso es precisamente la ineficiencia típica del montacargas convencional que el ciclo combinado del transelevador corrige.`,
+          `Todo el sistema depende de algoritmos computarizados y control estricto del inventario en tiempo real.`
+        ]
+      },
+      {
+        id: 30,
+        cat: `automatizacion`,
+        topic: `Bodega autoportante`,
+        schematic: `cladRackAutoportante`,
+        schematicCode: `ESQ-30`,
+        schematicTitle: `Estructura autoportante (Clad-Rack > 30 m)`,
+        schematicCaption: `La propia estantería metálica soporta las cargas de inventario, esfuerzos sísmicos y paneles de cerramiento exterior sin columnas de concreto.`,
+        specs: [
+          { k: `Altura referencia`, v: `>30 m (hasta 35–40 m)` },
+          { k: `Obra civil`, v: `Sin columnas externas` }
+        ],
+        title: `En proyectos automatizados de gran altura (como bodegas de >30–35 metros), ¿qué significa técnicamente que la bodega sea «autoportante»?`,
+        context: `Durante la construcción de estos centros de distribución no se levanta primero una nave industrial convencional de vigas y columnas de concreto.`,
+        options: [
+          `Que la propia estructura metálica de la estantería soporta las cargas almacenadas, los sismos y los paneles de fachada y cubierta, sin requerir columnas ni vigas independientes de concreto o hierro.`,
+          `Que las estanterías cuentan con ruedas motorizadas sobre rieles en el piso para desplazarse lateralmente y abrir pasillos bajo demanda.`,
+          `Que los transelevadores se sostienen exclusivamente por vacío neumático contra el techo de concreto de la bodega.`,
+          `Que el edificio carece de anclaje en la losa mediante pernos, permitiendo que toda la nave flote libremente sobre el terreno.`
+        ],
+        correct: 0,
+        correctWhy: `Una bodega autoportante (como las instalaciones de >30–35 m de altura) prescinde de columnas y vigas convencionales de concreto o acero estructural para el edificio: es la misma estantería la que actúa como esqueleto resistente frente a las cargas de palets, fuerzas sísmicas y cerramiento exterior mediante paneles fijados directamente a ella.`,
+        distractors: [
+          ``,
+          `Las bases móviles sobre rieles definen las estanterías móviles, no el concepto estructural de bodega autoportante de 35 metros.`,
+          `Físicamente imposible; los transelevadores corren sobre un riel inferior en la losa y un riel guía superior fijado a la propia estantería.`,
+          `Al contrario, soporta inmensas cargas verticales, sísmicas y de viento, por lo que requiere una losa y anclaje de alta ingeniería.`
+        ]
+      }
+    ];
+
+    /* Balance correct answer positions deterministically across A, B, C, D */
+    const ANSWER_SLOTS = [1, 2, 0, 3, 2, 1, 3, 0, 2, 0, 3, 1, 2, 3, 0, 1, 2, 0, 3, 1, 0, 2, 3, 1, 2, 0, 3, 1, 2, 3];
+    QUESTIONS.forEach(function(q, idx) {
+      const target = ANSWER_SLOTS[idx % ANSWER_SLOTS.length];
+      if (target !== q.correct && target >= 0 && target < q.options.length) {
+        const tmpOpt = q.options[q.correct];
+        q.options[q.correct] = q.options[target];
+        q.options[target] = tmpOpt;
+        const tmpDist = q.distractors[q.correct];
+        q.distractors[q.correct] = q.distractors[target];
+        q.distractors[target] = tmpDist;
+        q.correct = target;
+      }
+    });
+
+    let appState = {
+      currentIndex: 0,
+      filter: `all`,
+      answers: {}, // { [questionId]: selectedOptionIndex }
+      streak: 0,
+      bestStreak: 0
+    };
+
+    function getFilteredQuestions() {
+      if (appState.filter === `all`) return QUESTIONS;
+      return QUESTIONS.filter(function(q) { return q.cat === appState.filter; });
+    }
+
+    function computeStats() {
+      const answeredIds = Object.keys(appState.answers);
+      const totalAnswered = answeredIds.length;
+      let totalCorrect = 0;
+      answeredIds.forEach(function(idStr) {
+        const q = QUESTIONS.find(function(item) { return String(item.id) === idStr; });
+        if (q && appState.answers[idStr] === q.correct) {
+          totalCorrect += 1;
+        }
+      });
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+      return { totalAnswered: totalAnswered, totalCorrect: totalCorrect, accuracy: accuracy };
+    }
+
+    function showNotice(text) {
+      const el = document.getElementById(`status-notice`);
+      if (!el) return;
+      el.textContent = text;
+      el.classList.add(`is-visible`);
+    }
+
+    function clearNotice() {
+      const el = document.getElementById(`status-notice`);
+      if (!el) return;
+      el.textContent = ``;
+      el.classList.remove(`is-visible`);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            currentIndex: appState.currentIndex,
+            filter: appState.filter,
+            answers: appState.answers,
+            streak: appState.streak,
+            bestStreak: appState.bestStreak
+          });
+        } catch (err) {
+          /* Ignore persistence errors in preview */
+        }
+      }
+    }
+
+    function setCategoryFilter(cat) {
+      appState.filter = cat;
+      const list = getFilteredQuestions();
+      if (list.length > 0) {
+        const currentQ = QUESTIONS[appState.currentIndex];
+        const stillInFilter = list.some(function(q) { return q.id === currentQ.id; });
+        if (!stillInFilter) {
+          const firstIdx = QUESTIONS.findIndex(function(q) { return q.id === list[0].id; });
+          if (firstIdx >= 0) appState.currentIndex = firstIdx;
+        }
+      }
+      clearNotice();
+      renderAll();
+      persistState();
+    }
+
+    function goToQuestion(globalIndex) {
+      if (globalIndex < 0 || globalIndex >= QUESTIONS.length) return;
+      appState.currentIndex = globalIndex;
+      clearNotice();
+      renderAll();
+      persistState();
+    }
+
+    function stepQuestion(delta) {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+      const currentQ = QUESTIONS[appState.currentIndex];
+      let pos = list.findIndex(function(q) { return q.id === currentQ.id; });
+      if (pos < 0) pos = 0;
+      const nextPos = pos + delta;
+      if (nextPos >= 0 && nextPos < list.length) {
+        const targetId = list[nextPos].id;
+        const globalIdx = QUESTIONS.findIndex(function(q) { return q.id === targetId; });
+        if (globalIdx >= 0) goToQuestion(globalIdx);
+      }
+    }
+
+    function jumpNextUnanswered() {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+      const currentQ = QUESTIONS[appState.currentIndex];
+      const pos = list.findIndex(function(q) { return q.id === currentQ.id; });
+      for (let offset = 1; offset <= list.length; offset++) {
+        const candidate = list[(pos + offset) % list.length];
+        if (appState.answers[String(candidate.id)] === undefined) {
+          const globalIdx = QUESTIONS.findIndex(function(q) { return q.id === candidate.id; });
+          if (globalIdx >= 0) {
+            goToQuestion(globalIdx);
+            return;
+          }
+        }
+      }
+      showNotice(`Todas las preguntas de la categoría actual ya han sido respondidas. Revisa el diagnóstico inferior.`);
+    }
+
+    function selectAnswer(optIndex) {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      const key = String(q.id);
+      if (appState.answers[key] !== undefined) return; // locked once answered for immediate pedagogical review
+
+      appState.answers[key] = optIndex;
+      if (optIndex === q.correct) {
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) {
+          appState.bestStreak = appState.streak;
+        }
+      } else {
+        appState.streak = 0;
+      }
+
+      clearNotice();
+      renderAll();
+      persistState();
+      if (Object.keys(appState.answers).length === QUESTIONS.length) {
+        updateSheetStatus('Evaluación completa. Enviando resultado…');
+        sendCompletedEvaluation();
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Confirmar reinicio`;
+        showNotice(`Haz clic nuevamente en «Confirmar reinicio» para borrar todas tus respuestas y empezar desde cero.`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reiniciar evaluación`;
+      appState = {
+        currentIndex: 0,
+        filter: `all`,
+        answers: {},
+        streak: 0,
+        bestStreak: 0
+      };
+      showNotice(`Evaluación reiniciada. Todas las respuestas fueron borradas.`);
+      renderAll();
+      persistState();
+    }
+
+    function exportResultsCSV() {
+      const lines = [`ID,Categoria,Tema,Estado,Opcion_Elegida,Opcion_Correcta`];
+      QUESTIONS.forEach(function(q) {
+        const ans = appState.answers[String(q.id)];
+        const status = ans === undefined ? `Pendiente` : (ans === q.correct ? `Correcta` : `Incorrecta`);
+        const letters = [`A`, `B`, `C`, `D`];
+        const chosen = ans === undefined ? `-` : letters[ans];
+        const right = letters[q.correct];
+        lines.push(`${q.id},"${CATEGORY_META[q.cat].label}","${q.topic}",${status},${chosen},${right}`);
+      });
+      const csvContent = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `evaluacion_estanterias_cedi.csv`
+        });
+        showNotice(`Archivo CSV generado y descargado: evaluacion_estanterias_cedi.csv`);
+      } else {
+        showNotice(`Exportación CSV preparada (${QUESTIONS.length} filas).`);
+      }
+    }
+
+    /* ================= SVG SCHEMATIC RENDERERS ================= */
+    function buildSvg(viewBox, inner) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-label="Esquema técnico de ingeniería logística">${inner}</svg>`;
+    }
+
+    function svgGrid(w, h, step) {
+      let lines = ``;
+      for (let x = step; x < w; x += step) {
+        lines += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" class="svg-grid-line"/>`;
+      }
+      for (let y = step; y < h; y += step) {
+        lines += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" class="svg-grid-line"/>`;
+      }
+      return lines;
+    }
+
+    function drawPallet(x, y, w, h, loadClass, labelText) {
+      const deckH = 5;
+      const boxH = h - deckH;
+      return `
+        <rect x="${x}" y="${y}" width="${w}" height="${boxH}" class="${loadClass || `svg-load`}"/>
+        <rect x="${x}" y="${y + boxH}" width="${w}" height="${deckH}" class="svg-pallet"/>
+        ${labelText ? `<text x="${x + w / 2}" y="${y + boxH / 2 + 3}" text-anchor="middle" class="svg-text">${labelText}</text>` : ``}
+      `;
+    }
+
+    function renderSchematic(q, isAnswered) {
+      const type = q.schematic;
+
+      if (type === `densityFloorVsRack`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="215" width="420" height="35" class="svg-slab"/>
+          <line x1="0" y1="215" x2="420" y2="215" class="svg-floor"/>
+          <!-- Left: Floor stacking -->
+          <text x="95" y="24" text-anchor="middle" class="svg-text-bold">SIN ESTANTERÍA (PISO)</text>
+          ${drawPallet(55, 178, 80, 37, `svg-load-warn`, `Palet 1`)}
+          ${drawPallet(55, 141, 80, 37, `svg-load-warn`, `Palet 2`)}
+          ${drawPallet(55, 104, 80, 37, `svg-load-err`, `Máx. 3`)}
+          <text x="95" y="88" text-anchor="middle" class="svg-text-muted">Límite del corrugado</text>
+          <line x1="205" y1="15" x2="205" y2="215" class="svg-dashed"/>
+          <!-- Right: Rack density -->
+          <text x="315" y="24" text-anchor="middle" class="svg-text-bold">CON ESTANTERÍA</text>
+          <rect x="242" y="42" width="8" height="173" class="svg-upright"/>
+          <rect x="378" y="42" width="8" height="173" class="svg-upright"/>
+          <rect x="250" y="160" width="128" height="6" class="svg-beam"/>
+          <rect x="250" y="105" width="128" height="6" class="svg-beam"/>
+          <rect x="250" y="50" width="128" height="6" class="svg-beam"/>
+          ${drawPallet(256, 178, 56, 37, `svg-load`, `N1`)}
+          ${drawPallet(316, 178, 56, 37, `svg-load`, `N1`)}
+          ${drawPallet(256, 123, 56, 37, `svg-load`, `N2`)}
+          ${drawPallet(316, 123, 56, 37, `svg-load`, `N2`)}
+          ${drawPallet(256, 68, 56, 37, `svg-load`, `N3`)}
+          ${drawPallet(316, 68, 56, 37, `svg-load`, `N3`)}
+          <text x="314" y="236" text-anchor="middle" class="svg-text">Mismos m² · Mayor densidad</text>
+        `);
+      }
+
+      if (type === `rackAnatomyNumbered`) {
+        const showLabels = isAnswered;
+        return buildSvg(`0 0 420 265`, `
+          ${svgGrid(420, 265, 20)}
+          <rect x="0" y="225" width="420" height="40" class="svg-slab"/>
+          <line x1="0" y1="225" x2="420" y2="225" class="svg-floor"/>
+          <!-- Rear Bastidor frames (4 bastidores in perspective) -->
+          <!-- Frame 1 (rear-left) -->
+          <rect x="48" y="45" width="7" height="180" class="svg-upright"/>
+          <rect x="92" y="55" width="7" height="170" class="svg-upright"/>
+          <polyline points="55,60 92,95 55,130 92,165 55,205" class="svg-diagonal"/>
+          <!-- Frame 2 -->
+          <rect x="150" y="45" width="7" height="180" class="svg-upright"/>
+          <rect x="194" y="55" width="7" height="170" class="svg-upright"/>
+          <polyline points="157,60 194,95 157,130 194,165 157,205" class="svg-diagonal"/>
+          <!-- Frame 3 -->
+          <rect x="252" y="45" width="7" height="180" class="svg-upright"/>
+          <rect x="296" y="55" width="7" height="170" class="svg-upright"/>
+          <polyline points="259,60 296,95 259,130 296,165 259,205" class="svg-diagonal"/>
+          <!-- Frame 4 (far right) -->
+          <rect x="354" y="45" width="7" height="180" class="svg-upright"/>
+          <rect x="388" y="55" width="7" height="170" class="svg-upright"/>
+          <polyline points="361,60 388,95 361,130 388,165 361,205" class="svg-diagonal"/>
+          <!-- Beams (largueros) -->
+          <rect x="55" y="100" width="306" height="7" class="svg-beam"/>
+          <rect x="55" y="160" width="306" height="7" class="svg-beam"/>
+          <!-- Pallets -->
+          ${drawPallet(66, 68, 76, 32, `svg-load`, ``)}
+          ${drawPallet(168, 68, 76, 32, `svg-load`, ``)}
+          ${drawPallet(270, 128, 76, 32, `svg-load`, ``)}
+          <!-- Protectors #6 -->
+          <rect x="44" y="203" width="15" height="22" class="svg-protector"/>
+          <rect x="146" y="203" width="15" height="22" class="svg-protector"/>
+          <!-- Malla anticaidas #7 on right end -->
+          <rect x="362" y="55" width="26" height="145" class="svg-mesh"/>
+          <!-- Number Callouts -->
+          <circle cx="51" cy="75" r="9" class="svg-badge-bg-blue"/><text x="51" y="79" text-anchor="middle" class="svg-badge-text">1</text>
+          <circle cx="75" cy="145" r="9" class="svg-badge-bg"/><text x="75" y="149" text-anchor="middle" class="svg-badge-text">2</text>
+          <rect x="150" y="26" width="44" height="14" class="svg-badge-bg"/><text x="172" y="36" text-anchor="middle" class="svg-badge-text">3</text>
+          <circle cx="215" cy="164" r="9" class="svg-badge-bg-blue"/><text x="215" y="168" text-anchor="middle" class="svg-badge-text">4</text>
+          <circle cx="138" cy="214" r="9" class="svg-badge-bg"/><text x="138" y="218" text-anchor="middle" class="svg-badge-text">6</text>
+          <circle cx="375" cy="128" r="9" class="svg-badge-bg"/><text x="375" y="132" text-anchor="middle" class="svg-badge-text">7</text>
+          <text x="210" y="248" text-anchor="middle" class="svg-text">${showLabels ? `1:Puntal 2:Diagonal 3:Bastidor 4:Larguero 6:Protector 7:Malla` : `Bloque de 4 bastidores · Identifique elementos 1–4`}</text>
+        `);
+      }
+
+      if (type === `frameSpacer20cm`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="210" width="420" height="40" class="svg-slab"/>
+          <line x1="0" y1="210" x2="420" y2="210" class="svg-floor"/>
+          <!-- Left rack block -->
+          <rect x="85" y="45" width="8" height="165" class="svg-upright"/>
+          <rect x="180" y="45" width="8" height="165" class="svg-upright"/>
+          <polyline points="93,60 180,105 93,150 180,195" class="svg-diagonal"/>
+          <rect x="85" y="120" width="103" height="6" class="svg-beam"/>
+          <!-- Right rack block -->
+          <rect x="232" y="45" width="8" height="165" class="svg-upright"/>
+          <rect x="327" y="45" width="8" height="165" class="svg-upright"/>
+          <polyline points="240,60 327,105 240,150 327,195" class="svg-diagonal"/>
+          <rect x="232" y="120" width="103" height="6" class="svg-beam"/>
+          <!-- Separador de marcos #5 -->
+          <rect x="188" y="80" width="44" height="8" class="svg-spacer"/>
+          <rect x="188" y="165" width="44" height="8" class="svg-spacer"/>
+          <!-- Dimension 20 cm -->
+          <line x1="188" y1="36" x2="232" y2="36" class="svg-arrow-blue"/>
+          <line x1="188" y1="30" x2="188" y2="42" class="svg-arrow-blue"/>
+          <line x1="232" y1="30" x2="232" y2="42" class="svg-arrow-blue"/>
+          <text x="210" y="28" text-anchor="middle" class="svg-text-bold">~20 cm</text>
+          <!-- Pallets -->
+          ${drawPallet(95, 83, 88, 37, `svg-load`, `Palet A`)}
+          ${drawPallet(237, 83, 88, 37, `svg-load-warn`, `Palet B`)}
+          <!-- Forklift pushing from left -->
+          <rect x="18" y="108" width="50" height="6" class="svg-fork"/>
+          <path d="M22,102 L72,102" class="svg-arrow-green"/>
+          <polygon points="72,98 80,102 72,106" class="svg-arrow-head-green"/>
+          <circle cx="210" cy="84" r="9" class="svg-badge-bg-blue"/><text x="210" y="88" text-anchor="middle" class="svg-badge-text">5</text>
+          <text x="210" y="233" text-anchor="middle" class="svg-text">${isAnswered ? `#5 Separador de marcos (20 cm): evita empujar al Palet B` : `Elemento #5 entre hileras espalda con espalda`}</text>
+        `);
+      }
+
+      if (type === `uprightForcesImpact`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="205" width="420" height="45" class="svg-slab"/>
+          <line x1="0" y1="205" x2="420" y2="205" class="svg-floor"/>
+          <!-- Upright -->
+          <rect x="170" y="42" width="16" height="163" class="svg-upright"/>
+          <!-- Vertical load arrows -->
+          <line x1="178" y1="10" x2="178" y2="36" class="svg-arrow-green"/>
+          <polygon points="173,34 178,42 183,34" class="svg-arrow-head-green"/>
+          <text x="178" y="24" text-anchor="start" dx="14" class="svg-text-bold">Carga vertical (alta resistencia)</text>
+          <!-- Forklift strike -->
+          <rect x="30" y="168" width="48" height="37" class="svg-forklift"/>
+          <rect x="78" y="187" width="60" height="6" class="svg-fork"/>
+          <line x1="115" y1="178" x2="150" y2="178" class="svg-arrow-red"/>
+          <polygon points="148,173 158,178 148,183" class="svg-arrow-head-red"/>
+          <text x="86" y="158" text-anchor="middle" class="svg-text">Golpe horizontal</text>
+          <!-- Protector -->
+          <rect x="160" y="172" width="36" height="33" class="svg-protector"/>
+          <!-- Lifespan comparison card inside SVG -->
+          <rect x="240" y="65" width="160" height="110" class="svg-load"/>
+          <text x="252" y="88" class="svg-text-bold">IMPACTO EN VIDA ÚTIL</text>
+          <text x="252" y="112" class="svg-text">Con protector:</text>
+          <rect x="252" y="118" width="130" height="12" class="svg-load-ok"/>
+          <text x="317" y="128" text-anchor="middle" class="svg-text">15–20 años</text>
+          <text x="252" y="148" class="svg-text">Sin protector:</text>
+          <rect x="252" y="154" width="42" height="12" class="svg-load-err"/>
+          <text x="302" y="164" class="svg-text">3–5 años</text>
+          <text x="210" y="232" text-anchor="middle" class="svg-text">Protector absorbe colisión horizontal protegiendo el puntal</text>
+        `);
+      }
+
+      if (type === `basePlateFolds`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="195" width="230" height="55" class="svg-slab"/>
+          <line x1="0" y1="195" x2="230" y2="195" class="svg-floor"/>
+          <text x="115" y="24" text-anchor="middle" class="svg-text-bold">ANCLAJE A LOSA</text>
+          <!-- Upright & Pie de puntal -->
+          <rect x="98" y="45" width="34" height="138" class="svg-upright"/>
+          <rect x="76" y="183" width="78" height="12" class="svg-spacer"/>
+          <!-- Anchor bolts -->
+          <rect x="82" y="177" width="6" height="36" class="svg-badge-bg"/>
+          <rect x="142" y="177" width="6" height="36" class="svg-badge-bg"/>
+          <text x="115" y="226" text-anchor="middle" class="svg-text">Losa + Pernos + Pie de puntal</text>
+          <line x1="230" y1="10" x2="230" y2="240" class="svg-dashed"/>
+          <!-- Right: Profile cross section with folds -->
+          <text x="325" y="24" text-anchor="middle" class="svg-text-bold">SECCIÓN DEL PUNTAL</text>
+          <polyline points="265,140 265,75 282,75 282,92 300,92 300,70 350,70 350,92 368,92 368,75 385,75 385,140 368,140 368,125 352,125 352,140" class="svg-upright-stroke"/>
+          <text x="325" y="172" text-anchor="middle" class="svg-text">9 · 12 · 13 · 14 dobleces</text>
+          <text x="325" y="190" text-anchor="middle" class="svg-text-muted">Más dobleces = Mayor rigidez</text>
+        `);
+      }
+
+      if (type === `safetyZonesRack`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="210" width="420" height="40" class="svg-slab"/>
+          <line x1="0" y1="210" x2="420" y2="210" class="svg-floor"/>
+          <!-- Rack end frame -->
+          <rect x="110" y="42" width="10" height="168" class="svg-upright"/>
+          <rect x="200" y="42" width="10" height="168" class="svg-upright"/>
+          <polyline points="120,55 200,105 120,155 200,200" class="svg-diagonal"/>
+          <rect x="110" y="95" width="100" height="6" class="svg-beam"/>
+          <rect x="110" y="150" width="100" height="6" class="svg-beam"/>
+          ${drawPallet(124, 60, 72, 35, `svg-load`, `Cajas`)}
+          ${drawPallet(124, 115, 72, 35, `svg-load`, `Cajas`)}
+          <!-- Frame protector at base -->
+          <path d="M96,184 L224,184 L224,210 L96,210 Z" class="svg-protector"/>
+          <text x="160" y="201" text-anchor="middle" class="svg-text-bold">Protector bastidor</text>
+          <!-- Mesh on right side protecting pedestrian walkway -->
+          <rect x="215" y="42" width="12" height="138" class="svg-mesh"/>
+          <line x1="215" y1="42" x2="215" y2="180" class="svg-arrow-blue"/>
+          <!-- Pedestrian / Adjacent area -->
+          <rect x="260" y="170" width="130" height="40" class="svg-load-ok"/>
+          <text x="325" y="194" text-anchor="middle" class="svg-text-bold">Área peatonal / Fin bodega</text>
+          <text x="325" y="100" text-anchor="middle" class="svg-text">Malla anticaídas</text>
+          <line x1="275" y1="97" x2="230" y2="97" class="svg-arrow-blue"/>
+          <text x="48" y="150" text-anchor="middle" class="svg-text">Tráfico</text>
+          <text x="48" y="164" text-anchor="middle" class="svg-text">montacargas</text>
+        `);
+      }
+
+      if (type === `beamConnectorDetail`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <text x="210" y="24" text-anchor="middle" class="svg-text-bold">DETALLE DE ENCASTRE LARGUERO — PUNTAL</text>
+          <!-- Vertical Upright Zoom -->
+          <rect x="110" y="42" width="60" height="185" class="svg-upright"/>
+          <!-- Teardrop slots (gotas) -->
+          <circle cx="132" cy="70" r="5" class="svg-slab"/><rect x="130" y="72" width="4" height="7" class="svg-slab"/>
+          <circle cx="132" cy="105" r="5" class="svg-slab"/><rect x="130" y="107" width="4" height="7" class="svg-slab"/>
+          <circle cx="132" cy="140" r="5" class="svg-slab"/><rect x="130" y="142" width="4" height="7" class="svg-slab"/>
+          <circle cx="132" cy="175" r="5" class="svg-slab"/><rect x="130" y="177" width="4" height="7" class="svg-slab"/>
+          <!-- Beam & Uña connector -->
+          <rect x="164" y="100" width="16" height="58" class="svg-beam"/>
+          <rect x="180" y="112" width="180" height="32" class="svg-beam"/>
+          <!-- Uñas engaging into gotas -->
+          <rect x="148" y="104" width="16" height="8" class="svg-protector"/>
+          <rect x="148" y="139" width="16" height="8" class="svg-protector"/>
+          <text x="60" y="74" text-anchor="end" class="svg-text">Perforaciones</text>
+          <line x1="65" y1="71" x2="124" y2="71" class="svg-arrow-blue"/>
+          <text x="270" y="132" text-anchor="middle" class="svg-text-bold">LARGUERO</text>
+          <text x="210" y="242" text-anchor="middle" class="svg-text">${isAnswered ? `Uña encajada en gota · Evitar sobrecarga central que curve la viga` : `Punto crítico de acople regulable en altura`}</text>
+        `);
+      }
+
+      if (type === `selectiveSingleVsDouble`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="210" width="420" height="40" class="svg-slab"/>
+          <line x1="0" y1="210" x2="420" y2="210" class="svg-floor"/>
+          <!-- Left: Simple -->
+          <text x="95" y="24" text-anchor="middle" class="svg-text-bold">SIMPLE PROFUNDIDAD</text>
+          <rect x="65" y="45" width="8" height="165" class="svg-upright"/>
+          <rect x="130" y="45" width="8" height="165" class="svg-upright"/>
+          <rect x="65" y="130" width="73" height="6" class="svg-beam"/>
+          ${drawPallet(74, 92, 54, 38, `svg-load-ok`, `SKU A`)}
+          ${drawPallet(74, 172, 54, 38, `svg-load`, `SKU B`)}
+          <text x="95" y="232" text-anchor="middle" class="svg-text">1 palet · Acceso total</text>
+          <line x1="195" y1="15" x2="195" y2="210" class="svg-dashed"/>
+          <!-- Right: Double deep -->
+          <text x="308" y="24" text-anchor="middle" class="svg-text-bold">DOBLE PROFUNDIDAD</text>
+          <rect x="235" y="45" width="8" height="165" class="svg-upright"/>
+          <rect x="305" y="45" width="8" height="165" class="svg-upright"/>
+          <rect x="375" y="45" width="8" height="165" class="svg-upright"/>
+          <rect x="235" y="130" width="148" height="6" class="svg-beam"/>
+          ${drawPallet(244, 92, 56, 38, `svg-load-warn`, `SKU C`)}
+          ${drawPallet(314, 92, 56, 38, `svg-load-warn`, `SKU C`)}
+          ${drawPallet(244, 172, 56, 38, `svg-load`, `SKU D`)}
+          ${drawPallet(314, 172, 56, 38, `svg-load`, `SKU D`)}
+          <!-- Telescopic fork reach -->
+          <rect x="198" y="122" width="115" height="4" class="svg-fork"/>
+          <text x="308" y="232" text-anchor="middle" class="svg-text">2 palets · Mismo SKU + horquilla ext.</text>
+        `);
+      }
+
+      if (type === `driveInVsThrough`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <!-- Top: Drive-in -->
+          <text x="210" y="22" text-anchor="middle" class="svg-text-bold">DRIVE-IN (1 FRENTE — FLUJO LIFO)</text>
+          <rect x="70" y="34" width="280" height="72" class="svg-slab"/>
+          <rect x="342" y="34" width="8" height="72" class="svg-upright"/>
+          ${drawPallet(282, 48, 52, 44, `svg-load`, `P1`)}
+          ${drawPallet(222, 48, 52, 44, `svg-load`, `P2`)}
+          ${drawPallet(162, 48, 52, 44, `svg-load`, `P3`)}
+          <line x1="25" y1="64" x2="145" y2="64" class="svg-arrow-blue"/>
+          <polygon points="145,60 153,64 145,68" class="svg-arrow-head-blue"/>
+          <line x1="145" y1="78" x2="25" y2="78" class="svg-arrow-red"/>
+          <polygon points="25,74 17,78 25,82" class="svg-arrow-head-red"/>
+          <text x="36" y="55" class="svg-text">Entra / Sale</text>
+          <!-- Bottom: Drive-through -->
+          <text x="210" y="135" text-anchor="middle" class="svg-text-bold">DRIVE-THROUGH (2 FRENTES — FLUJO FIFO)</text>
+          <rect x="70" y="148" width="280" height="72" class="svg-slab"/>
+          ${drawPallet(282, 162, 52, 44, `svg-load-ok`, `1°`)}
+          ${drawPallet(222, 162, 52, 44, `svg-load`, `2°`)}
+          ${drawPallet(162, 162, 52, 44, `svg-load`, `3°`)}
+          <line x1="20" y1="184" x2="145" y2="184" class="svg-arrow-green"/>
+          <polygon points="145,180 153,184 145,188" class="svg-arrow-head-green"/>
+          <line x1="342" y1="184" x2="395" y2="184" class="svg-arrow-green"/>
+          <polygon points="395,180 403,184 395,188" class="svg-arrow-head-green"/>
+          <text x="38" y="174" class="svg-text">Carga</text>
+          <text x="378" y="174" class="svg-text">Despacho</text>
+        `);
+      }
+
+      if (type === `driveInMixedSkuTrap`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <text x="210" y="24" text-anchor="middle" class="svg-text-bold">ERROR DE MEZCLA EN TÚNEL DRIVE-IN</text>
+          <rect x="40" y="45" width="335" height="145" class="svg-slab"/>
+          <rect x="368" y="45" width="8" height="145" class="svg-upright"/>
+          <line x1="40" y1="190" x2="376" y2="190" class="svg-floor"/>
+          <!-- Deep SKU: Ducales -->
+          ${drawPallet(292, 140, 68, 50, `svg-load-ok`, `Ducales`)}
+          ${drawPallet(216, 140, 68, 50, `svg-load-ok`, `Ducales`)}
+          <!-- Blocking front SKU: Festival Limon -->
+          ${drawPallet(140, 140, 68, 50, `svg-load-err`, `Festival`)}
+          ${drawPallet(64, 140, 68, 50, `svg-load-err`, `Festival`)}
+          <text x="136" y="128" text-anchor="middle" class="svg-text">Baja rotación (bloquea salida)</text>
+          <text x="292" y="128" text-anchor="middle" class="svg-text">Alta demanda</text>
+          <path d="M326,105 C260,72 150,72 60,105" class="svg-arrow-red"/>
+          <polygon points="58,101 52,108 62,109" class="svg-arrow-head-red"/>
+          <text x="210" y="220" text-anchor="middle" class="svg-text">Un único frente obliga a retirar todo el SKU bloqueador</text>
+        `);
+      }
+
+      if (type === `gravityFlowRack`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="210" width="420" height="40" class="svg-slab"/>
+          <line x1="0" y1="210" x2="420" y2="210" class="svg-floor"/>
+          <!-- Uprights -->
+          <rect x="55" y="40" width="9" height="170" class="svg-upright"/>
+          <rect x="355" y="40" width="9" height="170" class="svg-upright"/>
+          <!-- Sloped roller track -->
+          <line x1="64" y1="110" x2="355" y2="152" class="svg-beam-bent" style="stroke: var(--rack-beam); stroke-width: 6;"/>
+          <!-- Rollers -->
+          <circle cx="85" cy="109" r="5" class="svg-roller"/>
+          <circle cx="125" cy="115" r="5" class="svg-roller"/>
+          <circle cx="165" cy="121" r="5" class="svg-roller"/>
+          <circle cx="205" cy="127" r="5" class="svg-roller"/>
+          <circle cx="245" cy="133" r="5" class="svg-roller"/>
+          <circle cx="285" cy="139" r="5" class="svg-roller"/>
+          <circle cx="325" cy="145" r="5" class="svg-roller"/>
+          <!-- Pallets wedged together -->
+          <g transform="rotate(8.2 210 120)">
+            ${drawPallet(80, 62, 62, 36, `svg-load`, `P3`)}
+            ${drawPallet(144, 62, 62, 36, `svg-load`, `P2`)}
+            ${drawPallet(208, 62, 62, 36, `svg-load-ok`, `P1 (1°)`)}
+          </g>
+          <!-- Asegurador stop -->
+          <rect x="338" y="132" width="12" height="18" class="svg-protector"/>
+          <text x="72" y="34" class="svg-text-bold">CARGA (entra)</text>
+          <text x="348" y="34" text-anchor="end" class="svg-text-bold">DESCARGA (sale 1° · FIFO)</text>
+          <line x1="120" y1="178" x2="310" y2="178" class="svg-arrow-green"/>
+          <polygon points="310,174 318,178 310,182" class="svg-arrow-head-green"/>
+          <text x="210" y="234" text-anchor="middle" class="svg-text">Rodillos metálicos · Palets acuñados sin holgura intermedia</text>
+        `);
+      }
+
+      if (type === `gravitySlopeLevelLoss`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="210" width="420" height="40" class="svg-slab"/>
+          <line x1="0" y1="210" x2="420" y2="210" class="svg-floor"/>
+          <!-- Ceiling line -->
+          <line x1="20" y1="36" x2="400" y2="36" class="svg-dashed"/>
+          <text x="210" y="26" text-anchor="middle" class="svg-text-bold">MISMA ALTURA DE TECHO / MÁSTIL</text>
+          <!-- Left: Selective 5 levels -->
+          <text x="105" y="54" text-anchor="middle" class="svg-text">Selectiva: 5 niveles</text>
+          <rect x="45" y="60" width="7" height="150" class="svg-upright"/>
+          <rect x="160" y="60" width="7" height="150" class="svg-upright"/>
+          <rect x="52" y="180" width="108" height="4" class="svg-beam"/>
+          <rect x="52" y="150" width="108" height="4" class="svg-beam"/>
+          <rect x="52" y="120" width="108" height="4" class="svg-beam"/>
+          <rect x="52" y="90" width="108" height="4" class="svg-beam"/>
+          <rect x="52" y="60" width="108" height="4" class="svg-beam"/>
+          <line x1="210" y1="45" x2="210" y2="210" class="svg-dashed"/>
+          <!-- Right: Gravity 4 levels -->
+          <text x="315" y="54" text-anchor="middle" class="svg-text">Dinámica: 4 niveles (-1)</text>
+          <rect x="238" y="60" width="7" height="150" class="svg-upright"/>
+          <rect x="385" y="60" width="7" height="150" class="svg-upright"/>
+          <line x1="245" y1="180" x2="385" y2="196" style="stroke: var(--rack-beam); stroke-width: 4;"/>
+          <line x1="245" y1="145" x2="385" y2="161" style="stroke: var(--rack-beam); stroke-width: 4;"/>
+          <line x1="245" y1="110" x2="385" y2="126" style="stroke: var(--rack-beam); stroke-width: 4;"/>
+          <line x1="245" y1="75" x2="385" y2="91" style="stroke: var(--rack-beam); stroke-width: 4;"/>
+          <rect x="255" y="45" width="120" height="22" class="svg-load-err"/>
+          <text x="315" y="60" text-anchor="middle" class="svg-text">Nivel perdido (5–15%)</text>
+        `);
+      }
+
+      if (type === `mastHeightLimit`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="215" width="420" height="35" class="svg-slab"/>
+          <line x1="0" y1="215" x2="420" y2="215" class="svg-floor"/>
+          <!-- Tall steel potential -->
+          <rect x="250" y="25" width="10" height="190" class="svg-dashed"/>
+          <rect x="350" y="25" width="10" height="190" class="svg-dashed"/>
+          <text x="305" y="20" text-anchor="middle" class="svg-text-muted">Acero posible: 35–40 m</text>
+          <!-- Actual mast-reachable rack -->
+          <rect x="250" y="110" width="10" height="105" class="svg-upright"/>
+          <rect x="350" y="110" width="10" height="105" class="svg-upright"/>
+          <rect x="260" y="110" width="90" height="5" class="svg-beam"/>
+          <rect x="260" y="145" width="90" height="5" class="svg-beam"/>
+          <rect x="260" y="180" width="90" height="5" class="svg-beam"/>
+          <!-- Forklift with tall mast -->
+          <rect x="90" y="180" width="58" height="35" class="svg-forklift"/>
+          <rect x="148" y="110" width="8" height="105" class="svg-spacer"/>
+          <rect x="156" y="116" width="44" height="5" class="svg-fork"/>
+          <line x1="156" y1="110" x2="244" y2="110" class="svg-arrow-red"/>
+          <text x="145" y="96" text-anchor="middle" class="svg-text-bold">Tope mástil: ~15–17 m</text>
+          <text x="210" y="236" text-anchor="middle" class="svg-text">La elevación del montacargas define la altura usable</text>
+        `);
+      }
+
+      if (type === `cantileverArms`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="210" width="420" height="40" class="svg-slab"/>
+          <line x1="0" y1="210" x2="420" y2="210" class="svg-floor"/>
+          <!-- Cantilever columns -->
+          <rect x="75" y="38" width="12" height="172" class="svg-upright"/>
+          <rect x="165" y="38" width="12" height="172" class="svg-upright"/>
+          <rect x="255" y="38" width="12" height="172" class="svg-upright"/>
+          <rect x="345" y="38" width="12" height="172" class="svg-upright"/>
+          <!-- Base feet -->
+          <rect x="65" y="198" width="32" height="12" class="svg-upright"/>
+          <rect x="155" y="198" width="32" height="12" class="svg-upright"/>
+          <rect x="245" y="198" width="32" height="12" class="svg-upright"/>
+          <rect x="335" y="198" width="32" height="12" class="svg-upright"/>
+          <!-- Cantilever arms (brazos) -->
+          <rect x="87" y="85" width="18" height="7" class="svg-beam"/>
+          <rect x="177" y="85" width="18" height="7" class="svg-beam"/>
+          <rect x="267" y="85" width="18" height="7" class="svg-beam"/>
+          <rect x="357" y="85" width="18" height="7" class="svg-beam"/>
+          <rect x="87" y="145" width="18" height="7" class="svg-beam"/>
+          <rect x="177" y="145" width="18" height="7" class="svg-beam"/>
+          <rect x="267" y="145" width="18" height="7" class="svg-beam"/>
+          <rect x="357" y="145" width="18" height="7" class="svg-beam"/>
+          <!-- Long oversized pipes & lumber -->
+          <rect x="52" y="70" width="340" height="14" class="svg-load"/>
+          <text x="222" y="81" text-anchor="middle" class="svg-text">Tubos / Maderas / Varillas</text>
+          <rect x="52" y="130" width="340" height="14" class="svg-load-warn"/>
+          <text x="222" y="141" text-anchor="middle" class="svg-text">Sin columnas frontales · Brazos regulables</text>
+          <text x="210" y="234" text-anchor="middle" class="svg-text">Configurable con 2, 3 o hasta 5 brazos según longitud</text>
+        `);
+      }
+
+      if (type === `cartonFlowStation` || type === `cartonFlowPickToLight`) {
+        const ptl = type === `cartonFlowPickToLight`;
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="210" width="420" height="40" class="svg-slab"/>
+          <line x1="0" y1="210" x2="420" y2="210" class="svg-floor"/>
+          <!-- Light rack frame -->
+          <rect x="130" y="45" width="8" height="165" class="svg-upright"/>
+          <rect x="290" y="45" width="8" height="165" class="svg-upright"/>
+          <!-- 3 inclined carton tracks -->
+          <line x1="138" y1="78" x2="290" y2="96" style="stroke: var(--rack-beam); stroke-width: 4;"/>
+          <line x1="138" y1="125" x2="290" y2="143" style="stroke: var(--rack-beam); stroke-width: 4;"/>
+          <line x1="138" y1="172" x2="290" y2="190" style="stroke: var(--rack-beam); stroke-width: 4;"/>
+          <!-- Cartons -->
+          <rect x="150" y="55" width="34" height="22" class="svg-pallet"/>
+          <rect x="192" y="60" width="34" height="22" class="svg-pallet"/>
+          <rect x="234" y="65" width="34" height="22" class="svg-pallet"/>
+          <rect x="150" y="102" width="34" height="22" class="svg-pallet"/>
+          <rect x="192" y="107" width="34" height="22" class="svg-pallet"/>
+          <rect x="234" y="112" width="34" height="22" class="svg-load-ok"/>
+          ${ptl ? `
+            <rect x="275" y="135" width="22" height="14" class="svg-protector"/>
+            <text x="286" y="146" text-anchor="middle" class="svg-text-bold">04</text>
+            <text x="355" y="138" text-anchor="middle" class="svg-text-bold">Pick-to-Light</text>
+            <line x1="315" y1="142" x2="299" y2="142" class="svg-arrow-green"/>
+          ` : ``}
+          <!-- Rear replenishment -->
+          <text x="65" y="96" text-anchor="middle" class="svg-text-bold">REABASTECIMIENTO</text>
+          <text x="65" y="110" text-anchor="middle" class="svg-text">(cajas por detrás)</text>
+          <line x1="30" y1="126" x2="115" y2="126" class="svg-arrow-blue"/>
+          <polygon points="115,122 123,126 115,130" class="svg-arrow-head-blue"/>
+          <!-- Front unit picking -->
+          <text x="355" y="72" text-anchor="middle" class="svg-text-bold">PICKING FRONTAL</text>
+          <text x="355" y="86" text-anchor="middle" class="svg-text">(por unidades)</text>
+          <text x="210" y="234" text-anchor="middle" class="svg-text">Sistema compacto para alta variedad de referencias</text>
+        `);
+      }
+
+      if (type === `densityLadder`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <text x="210" y="24" text-anchor="middle" class="svg-text-bold">DENSIDAD DE ALMACENAMIENTO RELATIVA</text>
+          <!-- Bars -->
+          <text x="20" y="60" class="svg-text">Selectiva simple</text>
+          <rect x="175" y="48" width="55" height="16" class="svg-load"/>
+          <text x="20" y="96" class="svg-text">Selectiva doble</text>
+          <rect x="175" y="84" width="95" height="16" class="svg-load"/>
+          <text x="20" y="132" class="svg-text">Drive-in</text>
+          <rect x="175" y="120" width="135" height="16" class="svg-load"/>
+          <text x="20" y="168" class="svg-text">Dinámica / Satélite</text>
+          <rect x="175" y="156" width="175" height="16" class="svg-load-ok"/>
+          <text x="20" y="204" class="svg-text-bold">Automática (>30m)</text>
+          <rect x="175" y="192" width="225" height="16" class="svg-upright"/>
+          <text x="210" y="234" text-anchor="middle" class="svg-text">De menor a mayor aprovechamiento de los mismos m²</text>
+        `);
+      }
+
+      if (type === `beamLoadingSequence`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <!-- Top: Correct -->
+          <text x="210" y="22" text-anchor="middle" class="svg-text-bold">CORRECTO: 1° EXTREMOS · 2° CENTRO</text>
+          <rect x="50" y="34" width="8" height="68" class="svg-upright"/>
+          <rect x="362" y="34" width="8" height="68" class="svg-upright"/>
+          <rect x="58" y="80" width="304" height="7" class="svg-beam"/>
+          ${drawPallet(74, 44, 74, 36, `svg-load-ok`, `1° Ext.`)}
+          ${drawPallet(173, 44, 74, 36, `svg-load`, `2° Centro`)}
+          ${drawPallet(272, 44, 74, 36, `svg-load-ok`, `1° Ext.`)}
+          <line x1="20" y1="118" x2="400" y2="118" class="svg-dashed"/>
+          <!-- Bottom: Incorrect center-only load causing sag -->
+          <text x="210" y="138" text-anchor="middle" class="svg-text-bold">INCORRECTO: CARGA SOLO EN EL CENTRO</text>
+          <rect x="50" y="148" width="8" height="74" class="svg-upright"/>
+          <rect x="362" y="148" width="8" height="74" class="svg-upright"/>
+          <path d="M58,198 Q210,214 362,198" class="svg-beam-bent"/>
+          ${drawPallet(173, 162, 74, 36, `svg-load-err`, `5 meses`)}
+          <text x="210" y="236" text-anchor="middle" class="svg-text">La viga se curva y daña el acople uña–gota</text>
+        `);
+      }
+
+      if (type === `beam2TonCapacity`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <text x="210" y="22" text-anchor="middle" class="svg-text-bold">LARGUERO DE 2 TONELADAS (CARGA DISTRIBUIDA)</text>
+          <!-- Top: Valid 1t + 1t -->
+          <rect x="55" y="36" width="8" height="66" class="svg-upright"/>
+          <rect x="357" y="36" width="8" height="66" class="svg-upright"/>
+          <rect x="63" y="80" width="294" height="7" class="svg-beam"/>
+          ${drawPallet(95, 42, 95, 38, `svg-load-ok`, `1 Tonelada`)}
+          ${drawPallet(230, 42, 95, 38, `svg-load-ok`, `1 Tonelada`)}
+          <text x="210" y="106" text-anchor="middle" class="svg-text">Válido: 2 t repartidas uniformemente</text>
+          <line x1="20" y1="120" x2="400" y2="120" class="svg-dashed"/>
+          <!-- Bottom: Invalid 2t single center -->
+          <rect x="55" y="135" width="8" height="78" class="svg-upright"/>
+          <rect x="357" y="135" width="8" height="78" class="svg-upright"/>
+          <path d="M63,188 Q210,206 357,188" class="svg-beam-bent"/>
+          ${drawPallet(162, 150, 96, 38, `svg-load-err`, `2 t Puntual`)}
+          <text x="210" y="234" text-anchor="middle" class="svg-text">Prohibido: concentra el esfuerzo y curva la viga</text>
+        `);
+      }
+
+      if (type === `palletCenteringError`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <text x="210" y="22" text-anchor="middle" class="svg-text-bold">CENTRADO Y HOLGURAS EN LARGUERO</text>
+          <!-- Top: Centered -->
+          <rect x="50" y="36" width="8" height="64" class="svg-upright"/>
+          <rect x="362" y="36" width="8" height="64" class="svg-upright"/>
+          <rect x="58" y="82" width="304" height="6" class="svg-beam"/>
+          ${drawPallet(92, 44, 96, 38, `svg-load-ok`, `Centrado`)}
+          ${drawPallet(232, 44, 96, 38, `svg-load-ok`, `Centrado`)}
+          <text x="210" y="104" text-anchor="middle" class="svg-text">Espacios iguales en extremos y centro</text>
+          <line x1="20" y1="118" x2="400" y2="118" class="svg-dashed"/>
+          <!-- Bottom: Off-center -->
+          <rect x="50" y="135" width="8" height="75" class="svg-upright"/>
+          <rect x="362" y="135" width="8" height="75" class="svg-upright"/>
+          <rect x="58" y="182" width="304" height="6" class="svg-beam"/>
+          ${drawPallet(62, 144, 96, 38, `svg-load-warn`, `Muy pegado`)}
+          ${drawPallet(292, 144, 96, 38, `svg-load-err`, `Descentrado`)}
+          <line x1="398" y1="163" x2="368" y2="163" class="svg-arrow-red"/>
+          <polygon points="370,159 362,163 370,167" class="svg-arrow-head-red"/>
+          <text x="210" y="234" text-anchor="middle" class="svg-text">Un roce de montacargas puede tumbar el palet descentrado</text>
+        `);
+      }
+
+      if (type === `driveInFillSequence`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <text x="210" y="22" text-anchor="middle" class="svg-text-bold">SECUENCIA DE LLENADO EN TÚNEL DRIVE-IN</text>
+          <rect x="50" y="38" width="320" height="170" class="svg-slab"/>
+          <rect x="364" y="38" width="8" height="170" class="svg-upright"/>
+          <line x1="50" y1="208" x2="372" y2="208" class="svg-floor"/>
+          <!-- Level 1 (Bottom): 1, 2, 3 -->
+          ${drawPallet(290, 165, 65, 42, `svg-load-ok`, `1°`)}
+          ${drawPallet(215, 165, 65, 42, `svg-load-ok`, `2°`)}
+          ${drawPallet(140, 165, 65, 42, `svg-load`, `3°`)}
+          <!-- Level 2: 4, 5 -->
+          ${drawPallet(290, 108, 65, 42, `svg-load`, `4°`)}
+          ${drawPallet(215, 108, 65, 42, `svg-load`, `5°`)}
+          <!-- Level 3: 6 -->
+          ${drawPallet(290, 52, 65, 42, `svg-load`, `6°`)}
+          <!-- Vertical & horizontal arrows -->
+          <line x1="388" y1="190" x2="388" y2="65" class="svg-arrow-green"/>
+          <polygon points="384,67 388,58 392,67" class="svg-arrow-head-green"/>
+          <line x1="280" y1="226" x2="140" y2="226" class="svg-arrow-blue"/>
+          <polygon points="142,222 134,226 142,230" class="svg-arrow-head-blue"/>
+          <text x="210" y="242" text-anchor="middle" class="svg-text">1° Abajo hacia arriba · 2° Atrás hacia adelante</text>
+        `);
+      }
+
+      if (type === `dynamicOverhangCollision`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <text x="210" y="22" text-anchor="middle" class="svg-text-bold">RESTRICCIÓN DE ESTIBA (1 × 1,2 m) EN DINÁMICA</text>
+          <line x1="40" y1="175" x2="380" y2="175" style="stroke: var(--rack-beam); stroke-width: 6;"/>
+          <!-- Pallet 1 at stop -->
+          <rect x="260" y="164" width="90" height="8" class="svg-pallet"/>
+          <rect x="264" y="108" width="82" height="56" class="svg-load"/>
+          <rect x="355" y="155" width="12" height="20" class="svg-protector"/>
+          <!-- Pallet 2 sliding with overhang -->
+          <rect x="120" y="164" width="90" height="8" class="svg-pallet"/>
+          <rect x="115" y="108" width="120" height="56" class="svg-load-err"/>
+          <text x="175" y="138" text-anchor="middle" class="svg-text-bold">Cajas sobresalen</text>
+          <!-- Collision indicator -->
+          <circle cx="250" cy="135" r="14" class="svg-load-err"/>
+          <text x="250" y="139" text-anchor="middle" class="svg-text-bold">!</text>
+          <line x1="215" y1="90" x2="255" y2="90" class="svg-arrow-red"/>
+          <polygon points="253,86 261,90 253,94" class="svg-arrow-head-red"/>
+          <text x="210" y="218" text-anchor="middle" class="svg-text">Las cajas chocan antes de que haga tope la madera</text>
+        `);
+      }
+
+      if (type === `dynamicSackJam`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <text x="210" y="22" text-anchor="middle" class="svg-text-bold">ATASCAMIENTO DE RODILLOS POR FIBRAS (COSTALES)</text>
+          <line x1="40" y1="150" x2="380" y2="174" style="stroke: var(--rack-beam); stroke-width: 5;"/>
+          <!-- Jammed rollers with threads -->
+          <circle cx="110" cy="148" r="7" class="svg-roller"/>
+          <circle cx="160" cy="152" r="7" class="svg-roller"/>
+          <circle cx="210" cy="155" r="7" class="svg-load-err"/>
+          <circle cx="260" cy="159" r="7" class="svg-load-err"/>
+          <circle cx="310" cy="162" r="7" class="svg-roller"/>
+          <!-- Pallet with sacks -->
+          <g transform="rotate(4 205 140)">
+            <rect x="165" y="134" width="85" height="8" class="svg-pallet"/>
+            <rect x="169" y="114" width="77" height="20" class="svg-load-warn"/>
+            <rect x="169" y="94" width="77" height="20" class="svg-load-warn"/>
+            <text x="207" y="108" text-anchor="middle" class="svg-text">Costales</text>
+          </g>
+          <text x="235" y="186" text-anchor="middle" class="svg-text-bold">Tiras enredadas frenan rodillos</text>
+          <text x="210" y="222" text-anchor="middle" class="svg-text">Alto mantenimiento y riesgo de atrapamiento al destrabar</text>
+        `);
+      }
+
+      if (type === `shuttleVsGravity`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="210" width="420" height="40" class="svg-slab"/>
+          <line x1="0" y1="210" x2="420" y2="210" class="svg-floor"/>
+          <line x1="20" y1="36" x2="400" y2="36" class="svg-dashed"/>
+          <!-- Left: Gravity loses top level -->
+          <text x="105" y="26" text-anchor="middle" class="svg-text">Dinámica (5–15%)</text>
+          <rect x="35" y="45" width="7" height="165" class="svg-upright"/>
+          <rect x="175" y="45" width="7" height="165" class="svg-upright"/>
+          <line x1="42" y1="175" x2="175" y2="192" style="stroke: var(--rack-beam); stroke-width: 4;"/>
+          <line x1="42" y1="135" x2="175" y2="152" style="stroke: var(--rack-beam); stroke-width: 4;"/>
+          <line x1="42" y1="95" x2="175" y2="112" style="stroke: var(--rack-beam); stroke-width: 4;"/>
+          <rect x="52" y="52" width="112" height="22" class="svg-load-err"/>
+          <text x="108" y="67" text-anchor="middle" class="svg-text">Pierde nivel</text>
+          <line x1="210" y1="40" x2="210" y2="210" class="svg-dashed"/>
+          <!-- Right: Shuttle preserves top level -->
+          <text x="315" y="26" text-anchor="middle" class="svg-text-bold">Carro Satélite (0%)</text>
+          <rect x="240" y="45" width="7" height="165" class="svg-upright"/>
+          <rect x="385" y="45" width="7" height="165" class="svg-upright"/>
+          <rect x="247" y="182" width="138" height="4" class="svg-beam"/>
+          <rect x="247" y="142" width="138" height="4" class="svg-beam"/>
+          <rect x="247" y="102" width="138" height="4" class="svg-beam"/>
+          <rect x="247" y="62" width="138" height="4" class="svg-beam"/>
+          <rect x="285" y="52" width="54" height="10" class="svg-shuttle"/>
+          <text x="315" y="232" text-anchor="middle" class="svg-text">Conserva el nivel superior</text>
+        `);
+      }
+
+      if (type === `radioShuttleWorkflow`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <text x="210" y="22" text-anchor="middle" class="svg-text-bold">CICLO PARALELO: MONTACARGAS + CARRO SATÉLITE</text>
+          <rect x="115" y="45" width="275" height="145" class="svg-slab"/>
+          <line x1="115" y1="130" x2="390" y2="130" style="stroke: var(--rack-beam); stroke-width: 4;"/>
+          <!-- Stored pallets with 1-5 cm gap -->
+          ${drawPallet(318, 86, 56, 40, `svg-load`, `P1`)}
+          ${drawPallet(254, 86, 56, 40, `svg-load`, `P2`)}
+          <!-- Gap label -->
+          <text x="314" y="76" text-anchor="middle" class="svg-text">1–5 cm</text>
+          <!-- Shuttle moving P3 -->
+          <rect x="172" y="118" width="56" height="12" class="svg-shuttle"/>
+          ${drawPallet(172, 78, 56, 40, `svg-load-ok`, `P3`)}
+          <line x1="175" y1="62" x2="235" y2="62" class="svg-arrow-green"/>
+          <polygon points="235,58 243,62 235,66" class="svg-arrow-head-green"/>
+          <!-- Forklift free to fetch next -->
+          <rect x="22" y="152" width="54" height="36" class="svg-forklift"/>
+          <rect x="76" y="166" width="28" height="5" class="svg-fork"/>
+          <line x1="65" y1="138" x2="25" y2="138" class="svg-arrow-blue"/>
+          <polygon points="25,134 17,138 25,142" class="svg-arrow-head-blue"/>
+          <text x="58" y="128" text-anchor="middle" class="svg-text">Va por otro</text>
+          <text x="252" y="168" text-anchor="middle" class="svg-text">Contactos eléctricos · Conteo cíclico por control remoto</text>
+        `);
+      }
+
+      if (type === `asrsNarrowAisle`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <rect x="0" y="210" width="420" height="40" class="svg-slab"/>
+          <line x1="0" y1="210" x2="420" y2="210" class="svg-floor"/>
+          <!-- Left: Automated 30-40m + 1.4-1.8m aisle -->
+          <text x="115" y="22" text-anchor="middle" class="svg-text-bold">AUTOMÁTICA (30–40 m)</text>
+          <rect x="35" y="34" width="42" height="176" class="svg-load"/>
+          <rect x="125" y="34" width="42" height="176" class="svg-load"/>
+          <rect x="94" y="34" width="14" height="176" class="svg-crane"/>
+          <line x1="77" y1="224" x2="125" y2="224" class="svg-arrow-green"/>
+          <text x="101" y="240" text-anchor="middle" class="svg-text-bold">1,4–1,8 m</text>
+          <line x1="210" y1="15" x2="210" y2="240" class="svg-dashed"/>
+          <!-- Right: Conventional forklift aisle 2.4-4.0m -->
+          <text x="315" y="22" text-anchor="middle" class="svg-text-bold">CONVENCIONAL (<17 m)</text>
+          <rect x="230" y="110" width="40" height="100" class="svg-load-warn"/>
+          <rect x="360" y="110" width="40" height="100" class="svg-load-warn"/>
+          <rect x="295" y="176" width="42" height="34" class="svg-forklift"/>
+          <line x1="270" y1="224" x2="360" y2="224" class="svg-arrow-red"/>
+          <text x="315" y="240" text-anchor="middle" class="svg-text-bold">2,4–4,0 m (giro)</text>
+        `);
+      }
+
+      if (type === `asrsCombinedCycle`) {
+        return buildSvg(`0 0 420 250`, `
+          ${svgGrid(420, 250, 20)}
+          <text x="210" y="22" text-anchor="middle" class="svg-text-bold">CICLO COMBINADO COMPUTARIZADO</text>
+          <rect x="28" y="85" width="76" height="90" class="svg-slab"/>
+          <text x="66" y="124" text-anchor="middle" class="svg-text-bold">Cabecera</text>
+          <text x="66" y="138" text-anchor="middle" class="svg-text">Entrada/Salida</text>
+          <!-- Crane -->
+          <rect x="195" y="45" width="18" height="165" class="svg-crane"/>
+          <rect x="260" y="45" width="125" height="165" class="svg-load"/>
+          <text x="322" y="130" text-anchor="middle" class="svg-text-bold">11–12+ Niveles</text>
+          <!-- Outbound storage -->
+          <line x1="112" y1="95" x2="248" y2="95" class="svg-arrow-blue"/>
+          <polygon points="246,91 254,95 246,99" class="svg-arrow-head-blue"/>
+          <text x="180" y="85" text-anchor="middle" class="svg-text">Va lleno (Abastece)</text>
+          <!-- Return retrieval -->
+          <line x1="248" y1="160" x2="112" y2="160" class="svg-arrow-green"/>
+          <polygon points="114,156 106,160 114,164" class="svg-arrow-head-green"/>
+          <text x="180" y="178" text-anchor="middle" class="svg-text">Vuelve lleno (Despacha)</text>
+          <text x="210" y="232" text-anchor="middle" class="svg-text">Cero desplazamientos en vacío · Alta confiabilidad</text>
+        `);
+      }
+
+      /* cladRackAutoportante */
+      return buildSvg(`0 0 420 250`, `
+        ${svgGrid(420, 250, 20)}
+        <rect x="0" y="215" width="420" height="35" class="svg-slab"/>
+        <line x1="0" y1="215" x2="420" y2="215" class="svg-floor"/>
+        <text x="210" y="20" text-anchor="middle" class="svg-text-bold">BODEGA AUTOPORTANTE (>30–35 m)</text>
+        <!-- Outer cladding attached directly to rack -->
+        <rect x="85" y="35" width="250" height="8" class="svg-wall"/>
+        <rect x="78" y="35" width="7" height="180" class="svg-wall"/>
+        <rect x="335" y="35" width="7" height="180" class="svg-wall"/>
+        <!-- Rack skeleton -->
+        <rect x="92" y="43" width="8" height="172" class="svg-upright"/>
+        <rect x="172" y="43" width="8" height="172" class="svg-upright"/>
+        <rect x="240" y="43" width="8" height="172" class="svg-upright"/>
+        <rect x="320" y="43" width="8" height="172" class="svg-upright"/>
+        <!-- Beams -->
+        <rect x="100" y="75" width="72" height="4" class="svg-beam"/>
+        <rect x="100" y="110" width="72" height="4" class="svg-beam"/>
+        <rect x="100" y="145" width="72" height="4" class="svg-beam"/>
+        <rect x="100" y="180" width="72" height="4" class="svg-beam"/>
+        <rect x="248" y="75" width="72" height="4" class="svg-beam"/>
+        <rect x="248" y="110" width="72" height="4" class="svg-beam"/>
+        <rect x="248" y="145" width="72" height="4" class="svg-beam"/>
+        <rect x="248" y="180" width="72" height="4" class="svg-beam"/>
+        <!-- Transelevador in center -->
+        <rect x="200" y="43" width="12" height="172" class="svg-crane"/>
+        <text x="210" y="236" text-anchor="middle" class="svg-text">La estantería soporta carga, sismos y paneles sin columnas de concreto</text>
+      `);
+    }
+
+    /* ================= RENDERING ================= */
+    function renderKPIs() {
+      const stats = computeStats();
+      const kpiProg = document.getElementById(`kpi-progress`);
+      const kpiProgBar = document.getElementById(`kpi-progress-bar`);
+      const kpiScore = document.getElementById(`kpi-score`);
+      const kpiScoreSub = document.getElementById(`kpi-score-sub`);
+      const kpiStreak = document.getElementById(`kpi-streak`);
+      const kpiStreakSub = document.getElementById(`kpi-streak-sub`);
+      const kpiCat = document.getElementById(`kpi-category`);
+      const kpiCatSub = document.getElementById(`kpi-category-sub`);
+
+      if (kpiProg) kpiProg.textContent = `${stats.totalAnswered} / ${QUESTIONS.length}`;
+      if (kpiProgBar) kpiProgBar.style.width = `${Math.round((stats.totalAnswered / QUESTIONS.length) * 100)}%`;
+      if (kpiScore) kpiScore.textContent = `${stats.accuracy}%`;
+      if (kpiScoreSub) kpiScoreSub.textContent = `${stats.totalCorrect} aciertos de ${stats.totalAnswered} respondidas`;
+      if (kpiStreak) kpiStreak.textContent = String(appState.streak);
+      if (kpiStreakSub) kpiStreakSub.textContent = `Mejor racha: ${appState.bestStreak}`;
+      if (kpiCat) kpiCat.textContent = CATEGORY_META[appState.filter].label;
+      if (kpiCatSub) kpiCatSub.textContent = `${getFilteredQuestions().length} reactivos en filtro`;
+    }
+
+    function renderFilterTabs() {
+      const buttons = document.querySelectorAll(`.tab-btn`);
+      buttons.forEach(function(btn) {
+        if (btn.dataset.cat === appState.filter) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    function renderMatrix() {
+      const container = document.getElementById(`matrix-grid`);
+      if (!container) return;
+      const list = getFilteredQuestions();
+      const currentQ = QUESTIONS[appState.currentIndex];
+      container.innerHTML = ``;
+
+      list.forEach(function(q) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `matrix-btn`;
+        const num = q.id < 10 ? `0${q.id}` : String(q.id);
+        btn.textContent = num;
+        btn.setAttribute(`aria-label`, `Ir a la pregunta ${q.id}`);
+
+        const ans = appState.answers[String(q.id)];
+        if (ans !== undefined) {
+          btn.classList.add(ans === q.correct ? `is-correct` : `is-wrong`);
+        }
+        if (currentQ && q.id === currentQ.id) {
+          btn.classList.add(`is-current`);
+        }
+        btn.onclick = function() {
+          const gIdx = QUESTIONS.findIndex(function(item) { return item.id === q.id; });
+          if (gIdx >= 0) goToQuestion(gIdx);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderActiveQuestion() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      const idxLabel = document.getElementById(`q-index-label`);
+      const catTag = document.getElementById(`q-cat-tag`);
+      const topicTag = document.getElementById(`q-topic-tag`);
+      const titleEl = document.getElementById(`q-title`);
+      const ctxEl = document.getElementById(`q-context`);
+      const optsEl = document.getElementById(`options-list`);
+      const fbPanel = document.getElementById(`feedback-panel`);
+      const fbBanner = document.getElementById(`feedback-banner`);
+      const fbHeading = document.getElementById(`feedback-heading`);
+      const fbWhy = document.getElementById(`feedback-correct-why`);
+      const distList = document.getElementById(`distractor-list`);
+
+      const numStr = q.id < 10 ? `0${q.id}` : String(q.id);
+      if (idxLabel) idxLabel.textContent = `PREGUNTA ${numStr} / ${QUESTIONS.length}`;
+      if (catTag) catTag.textContent = CATEGORY_META[q.cat].label;
+      if (topicTag) topicTag.textContent = q.topic;
+      if (titleEl) titleEl.textContent = q.title;
+      if (ctxEl) ctxEl.textContent = q.context;
+
+      const userAns = appState.answers[String(q.id)];
+      const isAnswered = userAns !== undefined;
+      const letters = [`A`, `B`, `C`, `D`];
+
+      if (optsEl) {
+        optsEl.innerHTML = ``;
+        q.options.forEach(function(optText, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          if (isAnswered) {
+            btn.disabled = true;
+            if (idx === q.correct) {
+              btn.classList.add(`is-correct`);
+            } else if (idx === userAns) {
+              btn.classList.add(`is-wrong`);
+            }
+          }
+
+          const keySpan = document.createElement(`span`);
+          keySpan.className = `option-key`;
+          keySpan.textContent = letters[idx];
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = optText;
+
+          const statusSpan = document.createElement(`span`);
+          statusSpan.className = `option-status`;
+          if (isAnswered) {
+            if (idx === q.correct) {
+              statusSpan.classList.add(`status-ok`);
+              statusSpan.textContent = `Correcta`;
+            } else if (idx === userAns) {
+              statusSpan.classList.add(`status-err`);
+              statusSpan.textContent = `Tu elección`;
+            }
+          }
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+          btn.appendChild(statusSpan);
+          btn.onclick = function() { selectAnswer(idx); };
+          optsEl.appendChild(btn);
+        });
+      }
+
+      if (fbPanel && fbBanner && fbHeading && fbWhy && distList) {
+        if (!isAnswered) {
+          fbPanel.hidden = true;
+        } else {
+          fbPanel.hidden = false;
+          const isOk = userAns === q.correct;
+          fbBanner.className = `feedback-banner ${isOk ? `banner-ok` : `banner-err`}`;
+          fbHeading.className = `feedback-heading ${isOk ? `ok` : `err`}`;
+          fbHeading.textContent = isOk
+            ? `Respuesta correcta (${letters[q.correct]}) — Criterio técnico validado`
+            : `Respuesta incorrecta (elegiste ${letters[userAns]}; la única válida es ${letters[q.correct]})`;
+          fbWhy.textContent = q.correctWhy;
+
+          distList.innerHTML = ``;
+          q.options.forEach(function(_, idx) {
+            if (idx === q.correct) return;
+            const li = document.createElement(`li`);
+            li.className = `distractor-item`;
+            const strong = document.createElement(`strong`);
+            strong.textContent = `Opción ${letters[idx]}:`;
+            li.appendChild(strong);
+            li.appendChild(document.createTextNode(q.distractors[idx]));
+            distList.appendChild(li);
+          });
+        }
+      }
+
+      /* Navigation buttons */
+      const list = getFilteredQuestions();
+      const pos = list.findIndex(function(item) { return item.id === q.id; });
+      const btnPrev = document.getElementById(`btn-prev`);
+      const btnNext = document.getElementById(`btn-next`);
+      if (btnPrev) btnPrev.disabled = pos <= 0;
+      if (btnNext) btnNext.disabled = pos < 0 || pos >= list.length - 1;
+
+      /* Schematic panel */
+      const schTitle = document.getElementById(`schematic-title`);
+      const schCode = document.getElementById(`schematic-code`);
+      const schCanvas = document.getElementById(`schematic-canvas`);
+      const schCaption = document.getElementById(`schematic-caption`);
+      const specGrid = document.getElementById(`spec-grid`);
+
+      if (schTitle) schTitle.textContent = q.schematicTitle;
+      if (schCode) schCode.textContent = q.schematicCode;
+      if (schCanvas) schCanvas.innerHTML = renderSchematic(q, isAnswered);
+      if (schCaption) schCaption.textContent = q.schematicCaption;
+      if (specGrid) {
+        specGrid.innerHTML = ``;
+        q.specs.forEach(function(sp) {
+          const cell = document.createElement(`div`);
+          cell.className = `spec-cell`;
+          const kSpan = document.createElement(`span`);
+          kSpan.className = `label`;
+          kSpan.textContent = sp.k;
+          const vDiv = document.createElement(`div`);
+          vDiv.className = `spec-val`;
+          vDiv.textContent = sp.v;
+          cell.appendChild(kSpan);
+          cell.appendChild(vDiv);
+          specGrid.appendChild(cell);
+        });
+      }
+    }
+
+    function renderSummary() {
+      const stats = computeStats();
+      const compEl = document.getElementById(`summary-completion`);
+      if (compEl) compEl.textContent = `${stats.totalAnswered} de ${QUESTIONS.length} evaluadas`;
+
+      const barsEl = document.getElementById(`category-bars`);
+      if (barsEl) {
+        barsEl.innerHTML = ``;
+        const cats = [`estructuras`, `sistemas`, `reglas`, `automatizacion`];
+        cats.forEach(function(catKey) {
+          const qs = QUESTIONS.filter(function(q) { return q.cat === catKey; });
+          let answered = 0;
+          let correct = 0;
+          qs.forEach(function(q) {
+            const ans = appState.answers[String(q.id)];
+            if (ans !== undefined) {
+              answered += 1;
+              if (ans === q.correct) correct += 1;
+            }
+          });
+          const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+          const row = document.createElement(`div`);
+          row.className = `bar-row`;
+
+          const lblRow = document.createElement(`div`);
+          lblRow.className = `bar-label-row`;
+          const nameSpan = document.createElement(`span`);
+          nameSpan.textContent = CATEGORY_META[catKey].label;
+          const valSpan = document.createElement(`span`);
+          valSpan.style.fontFamily = `var(--font-label)`;
+          valSpan.textContent = `${correct}/${answered} (${pct}%)`;
+          lblRow.appendChild(nameSpan);
+          lblRow.appendChild(valSpan);
+
+          const track = document.createElement(`div`);
+          track.className = `bar-track`;
+          const fill = document.createElement(`div`);
+          fill.className = `bar-fill`;
+          fill.style.width = `${pct}%`;
+          track.appendChild(fill);
+
+          row.appendChild(lblRow);
+          row.appendChild(track);
+          barsEl.appendChild(row);
+        });
+      }
+
+      const missedEl = document.getElementById(`missed-container`);
+      if (missedEl) {
+        const missed = QUESTIONS.filter(function(q) {
+          const ans = appState.answers[String(q.id)];
+          return ans !== undefined && ans !== q.correct;
+        });
+
+        if (missed.length === 0) {
+          const p = document.createElement(`p`);
+          p.style.margin = `0`;
+          p.style.color = `var(--on-surface-variant)`;
+          p.style.fontSize = `0.875rem`;
+          p.textContent = stats.totalAnswered === 0
+            ? `Aún no registras errores. Responde las preguntas para generar tu historial de repaso.`
+            : `Sin errores registrados hasta el momento (${stats.totalCorrect} aciertos).`;
+          missedEl.innerHTML = ``;
+          missedEl.appendChild(p);
+        } else {
+          const ul = document.createElement(`ul`);
+          ul.className = `review-list`;
+          missed.forEach(function(q) {
+            const li = document.createElement(`li`);
+            li.className = `review-item`;
+            const info = document.createElement(`div`);
+            info.style.fontSize = `0.875rem`;
+            const code = q.id < 10 ? `0${q.id}` : String(q.id);
+            info.textContent = `#${code} · ${q.topic}`;
+            const btn = document.createElement(`button`);
+            btn.type = `button`;
+            btn.className = `review-item-btn`;
+            btn.textContent = `Revisar`;
+            btn.onclick = function() {
+              appState.filter = `all`;
+              const gIdx = QUESTIONS.findIndex(function(item) { return item.id === q.id; });
+              if (gIdx >= 0) goToQuestion(gIdx);
+            };
+            li.appendChild(info);
+            li.appendChild(btn);
+            ul.appendChild(li);
+          });
+          missedEl.innerHTML = ``;
+          missedEl.appendChild(ul);
+        }
+      }
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderFilterTabs();
+      renderMatrix();
+      renderActiveQuestion();
+      renderSummary();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.currentIndex === `number` && saved.currentIndex >= 0 && saved.currentIndex < QUESTIONS.length) {
+              appState.currentIndex = saved.currentIndex;
+            }
+            if (typeof saved.filter === `string` && CATEGORY_META[saved.filter]) {
+              appState.filter = saved.filter;
+            }
+            if (saved.answers && typeof saved.answers === `object`) {
+              appState.answers = saved.answers;
+            }
+            if (typeof saved.streak === `number`) appState.streak = saved.streak;
+            if (typeof saved.bestStreak === `number`) appState.bestStreak = saved.bestStreak;
+          }
+        } catch (err) {
+          /* Fallback to default empty state */
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>
